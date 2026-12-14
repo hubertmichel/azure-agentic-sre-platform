@@ -2,7 +2,17 @@
 
 All notable project changes should be recorded here. Entries distinguish implemented artifacts from planned or unverified integrations.
 
-## Unreleased — v0.5.0 Enterprise MCP context
+## Unreleased — v0.6.0 Governed remediation
+
+- Local standard-library HTTP action gateway with four distinct bearer-authenticated roles and default-off execution.
+- Canonical proposal digest, expiring stored approval, exact operation allowlist and one-target impact limit.
+- Transactional synthetic SQLite workload adapter, generation fencing, durable idempotency and audit records.
+- Separate verification client measuring actual local probe latency; failed verification is not silently retried.
+- Seventeen new unit/HTTP tests, English lab guide, proposal-only skill and illustrative connector mapping.
+
+CI results are pending. The simulated workload is separate from the Contoso .NET service. No Azure resource or live agent execution is claimed.
+
+## v0.5.0 Enterprise MCP context (merged source; tag not asserted)
 
 - Five read-only MCP tools backed by a fixed synthetic Contoso fixture.
 - Pinned Python MCP SDK, stateless Streamable HTTP, loopback-only bearer-authenticated server and minimal audit events.
