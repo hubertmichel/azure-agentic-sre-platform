@@ -22,4 +22,6 @@ The v0.7 hybrid simulator is loopback-only and uses separate AWS and on-premises
 
 The v0.8 chaos suite permits only seven fixed synthetic scenarios and requires explicit opt-in. It changes fresh in-memory fixture state only, with cleanup on failure; no cloud credentials or external target are accepted. NRHI inputs are local reviewed records and reports are draft-only. Keep real records private; the example data is fictional. See [chaos lab](docs/chaos-reliability-lab.md).
 
+The v0.9 assessment module reads reviewed local records and generates escaped static HTML or JSON; it does not make network calls or authorize actions. Keep observed evidence and reports private until reviewed. Missing security controls remain unverified; any reported failed control blocks the checklist. The checklist is not security certification. See [assessment lab](docs/assessment-lab.md).
+
 Stop testing and revoke affected access if a suspected exposure occurs. Follow your organization's incident process.

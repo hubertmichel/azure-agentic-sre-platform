@@ -24,6 +24,19 @@ jobs:
           path: synthetic-chaos-report.json
           if-no-files-found: ignore
           retention-days: 7
+      - name: Generate synthetic assessment reports
+        run: |
+          python -m assessment.cli assessment/examples/assessment.json --annual-trials 100 --investment-cents 10000 > synthetic-assessment.json
+          python -m assessment.cli assessment/examples/assessment.json --format html --annual-trials 100 --investment-cents 10000 > synthetic-assessment.html
+      - name: Upload synthetic assessment reports
+        uses: actions/upload-artifact@v4
+        with:
+          name: synthetic-assessment
+          path: |
+            synthetic-assessment.json
+            synthetic-assessment.html
+          if-no-files-found: error
+          retention-days: 7
       - run: bash -n scripts/provision-sre-agent.sh && bash -n scripts/inspect-sre-agent.sh
       - run: python -m json.tool agent/subagents/contoso-triage.json > /dev/null
       - run: az bicep install
