@@ -1,0 +1,58 @@
+{
+  "classification": "synthetic",
+  "resources": [
+    {
+      "provider": "azure",
+      "scope": "contoso-azure-lab",
+      "resource_id": "orders-api",
+      "kind": "application",
+      "owner": "commerce-platform",
+      "dependencies": [
+        "aws:payment-api",
+        "kubernetes:inventory-api"
+      ],
+      "status": "degraded",
+      "observed_at": "2026-01-01T10:15:00Z",
+      "p95_ms": 3100,
+      "signal": "request_latency"
+    },
+    {
+      "provider": "aws",
+      "scope": "contoso-aws-lab",
+      "resource_id": "payment-api",
+      "kind": "application",
+      "owner": "payments-platform",
+      "dependencies": [
+        "onprem:payment-gateway"
+      ],
+      "status": "degraded",
+      "observed_at": "2026-01-01T10:15:00Z",
+      "p95_ms": 2800,
+      "signal": "request_latency"
+    },
+    {
+      "provider": "kubernetes",
+      "scope": "contoso-k8s-lab",
+      "resource_id": "inventory-api",
+      "kind": "deployment",
+      "owner": "inventory-platform",
+      "dependencies": [],
+      "status": "healthy",
+      "observed_at": "2026-01-01T10:15:00Z",
+      "p95_ms": 80,
+      "signal": "request_latency"
+    },
+    {
+      "provider": "onprem",
+      "scope": "contoso-dc-lab",
+      "resource_id": "payment-gateway",
+      "kind": "application",
+      "owner": "payments-platform",
+      "dependencies": [],
+      "status": "degraded",
+      "observed_at": "2026-01-01T10:14:00Z",
+      "p95_ms": 2600,
+      "signal": "request_latency"
+    }
+  ]
+}
