@@ -1,6 +1,6 @@
 # Runbook: deployment regression
 
-Status: proposed procedure for an isolated Contoso Retail staging workload. No live execution has been completed.
+Status: proposed procedure for an isolated Contoso Retail staging workload. v0.2 supports a local simulated configuration regression; see [the lab tutorial](../docs/contoso-lab.md). No agent-driven or live Azure execution has been completed.
 
 ## Trigger and preconditions
 
