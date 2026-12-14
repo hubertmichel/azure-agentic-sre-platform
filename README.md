@@ -1,6 +1,6 @@
 # Azure Agentic SRE Platform
 
-> Planète IT · Reference architecture and incremental engineering lab · v0.8.0 development
+> Planète IT · Reference architecture and incremental engineering lab · v0.9.0 development
 
 Build a governed agentic Site Reliability Engineering platform with Azure SRE Agent, observability, independently enforced operational policies, and continuous reliability improvement. The fictional Contoso Retail workload provides a reproducible setting for exploring the transition from **Human Operated** to **Human Governed** operations.
 
@@ -19,7 +19,7 @@ Build a governed agentic Site Reliability Engineering platform with Azure SRE Ag
 | Incident automation | Disabled-plan example only; separate approval required |
 | Hybrid and multicloud integration | Four synthetic provider adapters, authenticated loopback transport for AWS/on-premises, normalized inventory and correlation; live provider integration pending |
 | Chaos engineering and reliability learning | Seven bounded synthetic scenarios, repeated suite, recovery checks and NRHI reporting; no live agent evaluation |
-| Operational benchmarks | Experiment protocol only; no measured results |
+| Operational assessment | Matched-trial benchmark engine, cost and ROI scenarios, NRHI and governance indicators, security checklist and static dashboard; measured Azure results pending |
 
 This is an independent community project, not an official Microsoft product. No endorsement is implied. Do not deploy it to production.
 
@@ -53,6 +53,8 @@ For the read-only hybrid inventory and cross-environment correlation lab, see [h
 
 Run the [chaos and reliability lab](docs/chaos-reliability-lab.md) to exercise seven in-memory fault scenarios against the federation and generate synthetic evidence. The opt-in suite requires no cloud credentials or external target.
 
+Use the [assessment lab](docs/assessment-lab.md) to compare reviewed traditional and agent-assisted trial records, including failed outcomes, and generate a local JSON or HTML report. Example records are fictional; no live performance or savings claim is made.
+
 ## Documentation
 
 | Guide | Purpose |
@@ -73,6 +75,7 @@ Run the [chaos and reliability lab](docs/chaos-reliability-lab.md) to exercise s
 | [Reliability learning](docs/reliability-learning.md) | NRHI and ZeroOps |
 | [Chaos and reliability lab](docs/chaos-reliability-lab.md) | Controlled scenarios, recovery gates, regression tests and NRHI reports |
 | [Testing and benchmarks](docs/testing.md) | Validation and evidence collection |
+| [Assessment lab](docs/assessment-lab.md) | Paired benchmarks, cost scenarios, NRHI metrics and security checklist |
 | [Troubleshooting](docs/troubleshooting.md) | Common failure modes |
 | [Roadmap](ROADMAP.md) | Incremental milestones and release gates |
 | [Deployment regression runbook](runbooks/deployment-regression.md) | Investigation and recovery |
