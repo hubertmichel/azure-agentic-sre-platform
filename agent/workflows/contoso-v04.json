@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "kind": "project-local-reference",
+  "entry": "triage",
+  "roles": [
+    {
+      "id": "triage",
+      "config": "agent/subagents/contoso-triage-v04.json",
+      "skills": [
+        "incident-qualification"
+      ],
+      "next": [
+        "diagnostic"
+      ],
+      "capabilities": [
+        "telemetry.read"
+      ]
+    },
+    {
+      "id": "diagnostic",
+      "config": "agent/subagents/contoso-diagnostic-v04.json",
+      "skills": [
+        "evidence-based-diagnosis"
+      ],
+      "next": [
+        "remediation"
+      ],
+      "capabilities": [
+        "telemetry.read",
+        "source.read"
+      ]
+    },
+    {
+      "id": "remediation",
+      "config": "agent/subagents/contoso-remediation-v04.json",
+      "skills": [
+        "reversible-recovery-proposal"
+      ],
+      "next": [
+        "governance"
+      ],
+      "capabilities": []
+    },
+    {
+      "id": "governance",
+      "config": "agent/subagents/contoso-governance-v04.json",
+      "skills": [
+        "governance-review"
+      ],
+      "next": [
+        "verification"
+      ],
+      "capabilities": []
+    },
+    {
+      "id": "verification",
+      "config": "agent/subagents/contoso-verification-v04.json",
+      "skills": [
+        "independent-recovery-check"
+      ],
+      "next": [
+        "knowledge"
+      ],
+      "capabilities": [
+        "telemetry.read"
+      ]
+    },
+    {
+      "id": "knowledge",
+      "config": "agent/subagents/contoso-knowledge-v04.json",
+      "skills": [
+        "nrhi-learning"
+      ],
+      "next": [],
+      "capabilities": []
+    }
+  ],
+  "human_gate": {
+    "from": "governance",
+    "to": "verification",
+    "requires": [
+      "human_recovery_recorded",
+      "independent_scope_checked"
+    ]
+  },
+  "notes": "Reference manifest only; not an Azure configuration schema. Capabilities are project labels, not Azure tool identifiers. Manual role assignment and permissions review required."
+}

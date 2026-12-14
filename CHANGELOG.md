@@ -2,7 +2,16 @@
 
 All notable project changes should be recorded here. Entries distinguish implemented artifacts from planned or unverified integrations.
 
-## Unreleased — v0.3.0 Azure SRE Agent investigation kit
+## Unreleased — v0.4.0 Specialized agents and skills
+
+- Six specialist agent configuration examples and six reusable SKILL.md procedures.
+- Project-local workflow manifest with explicit human recovery gate.
+- Offline catalog validation and deterministic handoff simulator with eleven unit tests.
+- English native setup guide, live evaluation matrix and draft-only NRHI workflow.
+
+Native Azure configuration, handoff behavior and live trials remain unverified. No workload execution or automatic knowledge publication is enabled.
+
+## v0.3.0 Azure SRE Agent investigation kit (merged source; tag not asserted)
 
 - Opt-in CLI provisioning and read-only inspection scripts for a new isolated agent.
 - Scoped Reader and Monitoring Reader configuration, with Review fallback; no workload write grants.
