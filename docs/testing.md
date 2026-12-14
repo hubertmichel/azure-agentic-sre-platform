@@ -27,7 +27,7 @@ Ten additional dependency-free catalog unit tests check the five read-only opera
 
 ## Governed remediation checks (v0.6)
 
-The standard-library remediation suite adds 17 tests for scope, parameters, digest binding, distinct roles, approval expiry, default-off execution logic, durable idempotency, concurrent proposals, verification order and negative cases. A loopback HTTP test observes the synthetic workload's degraded and restored latency through a separate verifier. Run `python -m unittest discover -s tests -v`. These checks cover a local SQLite adapter only; no Azure authorization, actual .NET workload rollback or production SLO is asserted. See [the remediation lab](governed-remediation-lab.md).
+The standard-library remediation suite adds 19 tests for scope, parameters, digest binding, distinct roles, approval expiry, default-off execution logic (including programmatic HTTP gateway creation), malformed digest rejection and audit, durable idempotency, concurrent proposals, verification order and negative cases. A loopback HTTP test observes the synthetic workload's degraded and restored latency through a separate verifier. Run `python -m unittest discover -s tests -v`. These checks cover a local SQLite adapter only; no Azure authorization, actual .NET workload rollback or production SLO is asserted. See [the remediation lab](governed-remediation-lab.md).
 
 ## Integration acceptance (pending)
 
