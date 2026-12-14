@@ -8,7 +8,7 @@ All notable project changes should be recorded here. Entries distinguish impleme
 - Canonical proposal digest, expiring stored approval, exact operation allowlist and one-target impact limit.
 - Transactional synthetic SQLite workload adapter, generation fencing, durable idempotency and audit records.
 - Separate verification client measuring actual local probe latency; failed verification is not silently retried.
-- Seventeen new unit/HTTP tests, English lab guide, proposal-only skill and illustrative connector mapping.
+- Nineteen new unit/HTTP tests, including default-off gateway and malformed digest regression tests; English lab guide, proposal-only skill and illustrative connector mapping.
 
 CI results are pending. The simulated workload is separate from the Contoso .NET service. No Azure resource or live agent execution is claimed.
 
