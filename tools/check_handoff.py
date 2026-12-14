@@ -41,7 +41,14 @@ def validate_catalog(root=ROOT):
         assert "Never modify resources" in config["instructions"]
         assert len(role["skills"]) == 1
         skill = role["skills"][0]
-        assert skill.replace("-", "").isalnum()
+        assert skill == {
+            "triage": "incident-qualification",
+            "diagnostic": "evidence-based-diagnosis",
+            "remediation": "reversible-recovery-proposal",
+            "governance": "governance-review",
+            "verification": "independent-recovery-check",
+            "knowledge": "nrhi-learning",
+        }[name]
         text = (root / "agent/skills" / skill / "SKILL.md").read_text()
         assert text.startswith(f"---\nname: {skill}\ndescription: ")
         assert "## Boundary" in text
