@@ -1,6 +1,6 @@
 # Skills, tools and hybrid/multicloud extensions
 
-This is a target design for later increments. The repository currently ships no MCP server, custom skill, connector or execution adapter.
+v0.4 ships six skill definitions and six specialized agent configuration examples, with a project-local workflow manifest and offline tests. See [the multi-agent lab](multi-agent-lab.md). Native Azure configuration and live evaluation remain pending. The repository ships no MCP server, connector or execution adapter.
 
 ## Choose the smallest interface
 
