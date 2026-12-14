@@ -3,6 +3,8 @@ __pycache__/
 .venv/
 .env
 .env.*
+synthetic-chaos-report.json
+reliability/private/
 remediation/private/
 evidence/private/
 *.trial.local.json
