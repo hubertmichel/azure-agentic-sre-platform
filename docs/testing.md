@@ -25,6 +25,10 @@ Run `python tools/check_handoff.py` and `python -m unittest discover -s tests -v
 
 Ten additional dependency-free catalog unit tests check the five read-only operations, scope, UTC window validation and missing data. A separate Enterprise MCP workflow installs the pinned SDK and checks the actual local HTTP endpoint: missing and incorrect credentials, initialization, tool discovery, successful read and denied scope. See [the enterprise MCP lab](enterprise-mcp-lab.md). Synthetic observations are not live evidence. CI results and Azure connector testing must be verified before release.
 
+## Governed remediation checks (v0.6)
+
+The standard-library remediation suite adds 19 tests for scope, parameters, digest binding, distinct roles, approval expiry, default-off execution logic (including programmatic HTTP gateway creation), malformed digest rejection and audit, durable idempotency, concurrent proposals, verification order and negative cases. A loopback HTTP test observes the synthetic workload's degraded and restored latency through a separate verifier. Run `python -m unittest discover -s tests -v`. These checks cover a local SQLite adapter only; no Azure authorization, actual .NET workload rollback or production SLO is asserted. See [the remediation lab](governed-remediation-lab.md).
+
 ## Integration acceptance (pending)
 
 | Gate | Evidence |

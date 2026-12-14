@@ -16,4 +16,6 @@ Use synthetic data and a dedicated lab. Avoid broad identities and generic admin
 
 The v0.5 MCP server uses a single ephemeral lab bearer secret, loopback-only binding and a fixed synthetic service allowlist. It is not a production identity or authorization boundary. Never expose the development listener publicly, commit its token or attach real data. Remote deployment requires approved HTTPS, network controls, credential rotation and caller-specific authorization. See [enterprise MCP lab](docs/enterprise-mcp-lab.md).
 
+The v0.6 control plane is loopback-only, uses four distinct shared lab secrets, and denies execution unless explicitly enabled. Protect the private SQLite directory and host; local users with direct access to the state or server secrets are outside the lab's isolation guarantees. The audit table is not tamper-proof. Never expose this listener remotely or give an agent the human approval, executor or verifier credential. No cloud execution adapter is included. See [governed remediation lab](docs/governed-remediation-lab.md).
+
 Stop testing and revoke affected access if a suspected exposure occurs. Follow your organization's incident process.
