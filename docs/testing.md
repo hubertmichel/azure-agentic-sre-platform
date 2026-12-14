@@ -37,6 +37,10 @@ Twenty-one additional standard-library tests cover the four provider scopes, nor
 
 Twenty-seven additional standard-library tests cover bounded opt-in scenarios, baseline and failure detection, independent recovery gates, persistent and flapping failures, cleanup on exceptions, trial isolation, and reviewed NRHI record grouping. CI runs three repetitions of the seven scenarios and uploads synthetic JSON evidence. A correct refusal to declare recovery is an expected passing experiment in two scenarios. These are deterministic federation regression checks, not live agent evaluations or operational benchmarks. See [the reliability lab](chaos-reliability-lab.md).
 
+## Operational assessment checks (v0.9)
+
+Twenty-eight additional tests validate paired trials, failure visibility, denominator handling, reviewed classification boundaries, cost calculations, ROI assumptions, security control evidence and escaped HTML reporting. CI generates JSON and HTML reports from fictional examples only. See [the assessment lab](assessment-lab.md). The v0.8 deterministic chaos evidence is not a comparative agent benchmark. Real performance and cost data remain pending.
+
 ## Integration acceptance (pending)
 
 | Gate | Evidence |
