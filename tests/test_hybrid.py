@@ -1,4 +1,5 @@
 import json
+from socketserver import StreamRequestHandler, TCPServer
 import threading
 import unittest
 import urllib.error
@@ -157,6 +158,50 @@ class ProviderHTTPTests(unittest.TestCase):
         self.assertEqual(result["status"], "incomplete")
         self.assertIn("aws", result["missing_or_stale_providers"])
         self.assertIsNone(result["observations"][1]["data"])
+
+    def assert_malformed_reply_isolated(self, reply):
+        class MalformedHandler(StreamRequestHandler):
+            def handle(self):
+                self.connection.settimeout(3)
+                # Consume the request headers, then send the malformed reply verbatim.
+                for _ in range(100):
+                    if self.rfile.readline(4096) in (b"\r\n", b"\n", b""):
+                        break
+                self.wfile.write(reply)
+
+        with TCPServer(("127.0.0.1", 0), MalformedHandler) as broken:
+            thread = threading.Thread(target=broken.serve_forever, daemon=True)
+            thread.start()
+            try:
+                a = adapters()
+                a["aws"] = LoopbackAdapter("aws", broken.server_address[1], self.tokens["aws"])
+                a["onprem"] = LoopbackAdapter("onprem", self.port, self.tokens["onprem"])
+                fed = Federation(a)
+                inventory = fed.inventory()
+                self.assertEqual(len(inventory), 4)
+                self.assertEqual(inventory[1]["status"], "unavailable")
+                self.assertIsNone(inventory[1]["data"])
+                self.assertEqual(inventory[3]["source"], "loopback-http")
+                self.assertTrue(all(inventory[i]["status"] == "available" for i in (0, 2, 3)))
+                result = fed.correlate(AT)
+                self.assertEqual(result["status"], "incomplete")
+                self.assertEqual(result["missing_or_stale_providers"], ["aws"])
+                self.assertEqual(result["investigation_candidates"], [])
+                self.assertEqual(result["causality"], "not_established")
+                self.assertEqual(result["action"], "human_review_only")
+            finally:
+                broken.shutdown()
+                thread.join(timeout=5)
+
+    def test_invalid_http_status_line_isolated(self):
+        self.assert_malformed_reply_isolated(b"NOT HTTP\r\n\r\n")
+
+    def test_truncated_chunked_http_body_isolated(self):
+        self.assert_malformed_reply_isolated(
+            b"HTTP/1.1 200 OK\r\nContent-Type: application/json\r\n"
+            b"Transfer-Encoding: chunked\r\nConnection: close\r\n\r\n"
+            b"A\r\n{}"
+        )
 
     def test_unavailable_adapter_does_not_imply_healthy(self):
         fed = self.federation()
