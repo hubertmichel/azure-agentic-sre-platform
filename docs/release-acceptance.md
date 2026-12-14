@@ -13,7 +13,7 @@ v1.0 RC1 consolidates the implemented local labs, reference demonstration and ac
 | Live | azure-deployment, azure-agent-diagnosis, azure-identity, azure-recovery | Sandbox deployment, real telemetry, native agent diagnosis, effective identity and independent recovery |
 | Live | external-provider, security-review, comparative-trials, cleanup | Real external read boundary, independent control review, actual matched trials and costs, verified cleanup |
 
-A candidate is locally ready only if every local gate is recorded as pass. A stable review is eligible only when all fourteen gates are recorded as pass for one exact commit. Missing gates are unverified and failures remain visible. These are structural checks on supplied records, not independent evidence authentication or a release authorization.
+A candidate is locally ready only if every local gate is recorded as pass. A stable review is eligible only when all fourteen gates are recorded as pass for one exact commit. Missing gates are unverified and failures remain visible. Duplicate JSON object keys are rejected at every nesting level before evaluation, including conflicting pass/fail statuses. These are structural checks on supplied records, not independent evidence authentication or a release authorization.
 
 ## Review workflow
 
