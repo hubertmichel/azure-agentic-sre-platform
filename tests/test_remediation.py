@@ -176,6 +176,11 @@ class HTTPTests(unittest.TestCase):
         self.assertEqual(self.call("proposer", "/audit")[0], 403)
 
     def test_end_to_end_real_local_probe(self):
+        start = time.monotonic()
+        status, degraded = self.call("verifier", "/probe")
+        self.assertEqual(status, 200)
+        self.assertEqual(degraded["generation"], 1)
+        self.assertGreaterEqual(time.monotonic() - start, 2.8)
         _, action = self.call("proposer", "/propose", proposal())
         self.assertEqual(self.call("approver", "/approve", reference(action))[0], 200)
         self.assertEqual(self.call("executor", "/execute", reference(action))[1]["status"], "executed")
