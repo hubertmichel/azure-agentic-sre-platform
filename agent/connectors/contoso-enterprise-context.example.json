@@ -1,0 +1,32 @@
+{
+  "kind": "project-local-reference",
+  "connection_name": "contoso-enterprise-context",
+  "transport": "streamable-http",
+  "endpoint": "https://<approved-lab-endpoint>/mcp",
+  "authentication": {
+    "method": "bearer",
+    "secret_reference": "CONTOSO_MCP_TOKEN",
+    "note": "Enter the actual secret in the approved connector UI; never commit it."
+  },
+  "role_tool_assignments": {
+    "triage": [
+      "get_service",
+      "get_external_observations"
+    ],
+    "diagnostic": [
+      "get_service",
+      "get_configuration",
+      "get_runbooks",
+      "get_deployment_history",
+      "get_external_observations"
+    ],
+    "verification": [
+      "get_external_observations"
+    ],
+    "remediation": [],
+    "governance": [],
+    "knowledge": []
+  },
+  "status": "illustrative-not-importable",
+  "classification": "synthetic"
+}
