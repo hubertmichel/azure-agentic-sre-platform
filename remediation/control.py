@@ -197,8 +197,8 @@ class ControlPlane:
         exact_fields(obj, ("id", "generation", "samples_ms"))
         samples = obj["samples_ms"]
         if (not isinstance(samples, list) or not 3 <= len(samples) <= 10
-                or any(type(x) not in (int, float) or not math.isfinite(x)
-                       or not 0 <= x <= 30000 for x in samples)):
+                or any(type(x) not in (int, float) or not 0 <= x <= 30000
+                       or not math.isfinite(x) for x in samples)):
             raise Rejected("invalid_samples")
         with self.transaction() as db:
             row = self._row(db, obj["id"])
