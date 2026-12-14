@@ -1,0 +1,11 @@
+// Run in the workspace scoped to the lab Application Insights resource.
+AppRequests
+| where TimeGenerated > ago(1h)
+| where AppRoleName == "orders-api"
+| where Name endswith "/orders"
+| summarize Requests=sum(ItemCount),
+            Failures=sumif(ItemCount, Success == false),
+            P95Ms=percentilew(DurationMs, ItemCount, 95)
+    by bin(TimeGenerated, 5m), AppVersion
+| extend FailurePct=iff(Requests > 0, 100.0 * Failures / Requests, real(null))
+| order by TimeGenerated asc
