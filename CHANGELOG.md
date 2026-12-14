@@ -7,7 +7,7 @@ All notable project changes should be recorded here. Entries distinguish impleme
 - Four synthetic provider adapters and a normalized read-only inventory contract.
 - Authenticated loopback HTTP simulator for AWS and on-premises, with distinct credentials and exact scope enforcement.
 - Cross-environment dependency correlation with explicit freshness and unavailable-data handling; no causal or remediation claims.
-- CLI, nineteen additional unit/HTTP tests, English lab guide, hybrid skill and illustrative connector mapping.
+- CLI, twenty-one additional unit/HTTP tests (including malformed HTTP reply isolation), English lab guide, hybrid skill and illustrative connector mapping.
 
 CI validation is pending. No real cloud or on-premises account, remote connector or workload mutation is configured.
 
