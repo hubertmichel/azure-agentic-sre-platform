@@ -41,6 +41,10 @@ Twenty-seven additional standard-library tests cover bounded opt-in scenarios, b
 
 Twenty-eight additional tests validate paired trials, failure visibility, denominator handling, reviewed classification boundaries, cost calculations, ROI assumptions, security control evidence and escaped HTML reporting. CI generates JSON and HTML reports from fictional examples only. See [the assessment lab](assessment-lab.md). The v0.8 deterministic chaos evidence is not a comparative agent benchmark. Real performance and cost data remain pending.
 
+## Release candidate checks
+
+Thirteen additional tests cover the offline reference demonstration and release evidence manifest: missing or failed gates, exact commit binding, local versus live classification and required review references. CI generates a synthetic reference demonstration artifact. See [release acceptance](release-acceptance.md) for the independent review required; no release is automatically published.
+
 ## Integration acceptance (pending)
 
 | Gate | Evidence |
