@@ -2,7 +2,7 @@
 
 ## Supported scope
 
-This repository is an experimental v0.1 reference, not a production security product. It contains an illustrative policy evaluator and a monitoring template. Do not rely on it to enforce real authorization.
+This repository is an experimental reference, not a production security product. It contains an illustrative policy evaluator, a monitoring template and a local synthetic API. The Compose binding is loopback-only; do not expose the API publicly. Fault settings are startup-only, bounded and require explicit lab mode. Do not rely on it to enforce real authorization.
 
 ## Reporting vulnerabilities
 

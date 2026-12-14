@@ -9,7 +9,11 @@ az bicep build --file infra/main.bicep --stdout > /dev/null
 
 The local policy suite covers read operations, scope, staging changes, required production approval, verified approval, forbidden actions, unknown environments and non-boolean truthy inputs. Bicep compilation is a static check, not proof of deployability. CI must not deploy resources.
 
-## Integration acceptance (planned)
+## Contoso local smoke validation (v0.2)
+
+The Contoso API workflow builds the Docker image once, then exercises baseline, a three-second configuration regression and recovery. It also checks that a positive delay is rejected unless lab mode is enabled. Run the same phases locally using [the lab tutorial](contoso-lab.md). CI results must be checked before release. The smoke tests demonstrate behavior, not an SLO benchmark. The k6 test is available for manual trials; CI does not provision Azure resources.
+
+## Integration acceptance (pending)
 
 | Gate | Evidence |
 |---|---|

@@ -1,6 +1,6 @@
 # Observability and recovery verification
 
-The Bicep foundation provides a workspace and Application Insights. Telemetry instrumentation, load generation, alerting and dashboards are planned for the next increment.
+The Bicep foundation provides a workspace and Application Insights. v0.2 adds optional Azure Monitor OpenTelemetry export and k6 load tests. See [the lab tutorial](contoso-lab.md) and [the query files](../observability/queries/request-health.kql). Live telemetry ingestion, alert configuration and dashboards are not yet verified or installed.
 
 ## Signal contract
 
@@ -16,6 +16,7 @@ let endTime = datetime(2026-01-01T10:30:00Z);
 AppRequests
 | where TimeGenerated between (startTime .. endTime)
 | where AppRoleName == "orders-api"
+| where Name endswith "/orders"
 | summarize Requests=sum(ItemCount),
             Failures=sumif(ItemCount, Success == false),
             P95Ms=percentilew(DurationMs, ItemCount, 95)

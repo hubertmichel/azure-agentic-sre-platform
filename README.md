@@ -1,6 +1,6 @@
 # Azure Agentic SRE Platform
 
-> Planète IT · Reference architecture and incremental engineering lab · v0.1.0 draft
+> Planète IT · Reference architecture and incremental engineering lab · v0.2.0 development
 
 Build a governed agentic Site Reliability Engineering platform with Azure SRE Agent, observability, independently enforced operational policies, and continuous reliability improvement. The fictional Contoso Retail workload provides a reproducible setting for exploring the transition from **Human Operated** to **Human Governed** operations.
 
@@ -11,7 +11,8 @@ Build a governed agentic Site Reliability Engineering platform with Azure SRE Ag
 | Monitoring foundation (Log Analytics and Application Insights) | Bicep template; Azure deployment not yet verified |
 | Local authorization decision example | Python implementation and unit tests |
 | Service context contract | Illustrative YAML |
-| Agent onboarding, Contoso API, incident automation | Planned |
+| Contoso Orders API, Docker, smoke and load tests | Implemented; CI and live telemetry verification pending |
+| Agent onboarding and incident automation | Planned |
 | Hybrid and multicloud integration | Target design |
 | Operational benchmarks | Experiment protocol only; no measured results |
 
@@ -27,6 +28,16 @@ cd azure-agentic-sre-platform
 python -m unittest discover -s tests -v
 ```
 
+Run the synthetic API locally with Docker Compose (no Azure account required):
+
+```bash
+docker compose up -d --build
+python tests/smoke_orders.py --version baseline
+docker compose down
+```
+
+See the [Contoso lab tutorial](docs/contoso-lab.md) for controlled degradation, recovery and optional telemetry export.
+
 For the optional cloud foundation, follow the [deployment guide](docs/deployment.md). Azure resources can incur charges. The template creates neither an agent nor a workload. No cloud deployment is initiated by the CI workflow.
 
 ## Documentation
@@ -36,6 +47,7 @@ For the optional cloud foundation, follow the [deployment guide](docs/deployment
 | [Architecture](docs/architecture.md) | Components, trust boundaries, data flows and decisions |
 | [Deployment](docs/deployment.md) | Sandbox prerequisites, Bicep, cost and cleanup |
 | [Contoso Retail](docs/contoso-retail.md) | Target workload and service objectives |
+| [Contoso lab](docs/contoso-lab.md) | Run baseline, degradation, recovery and optional Azure telemetry |
 | [Azure SRE Agent onboarding](docs/agent-onboarding.md) | Read-only first investigation |
 | [Observability](docs/observability.md) | Telemetry, KQL and verification |
 | [Governance](docs/governance.md) | Policy, approval and execution model |
