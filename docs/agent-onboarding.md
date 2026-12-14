@@ -1,6 +1,6 @@
 # Azure SRE Agent onboarding (planned v0.3)
 
-The v0.1 template does not deploy an agent. The instructions below define a separate, optional onboarding activity. Product screens, supported regions, billing and required roles may evolve; follow the [official setup guide](https://learn.microsoft.com/en-us/azure/sre-agent/create-and-set-up).
+The current monitoring template and local Contoso lab do not deploy an agent. The instructions below define a separate, optional onboarding activity. Product screens, supported regions, billing and required roles may evolve; follow the [official setup guide](https://learn.microsoft.com/en-us/azure/sre-agent/create-and-set-up).
 
 ## Before provisioning
 
