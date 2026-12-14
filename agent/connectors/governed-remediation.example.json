@@ -1,0 +1,15 @@
+{
+  "kind": "project-local-reference",
+  "status": "illustrative-not-importable",
+  "target": "orders-api-sim",
+  "operation": "restore_baseline",
+  "agent_role": "proposer",
+  "agent_capabilities": [
+    "draft_proposal"
+  ],
+  "human_approval": "separate role",
+  "execution": "separate role; explicit enablement",
+  "verification": "separate role; fresh local HTTP observations",
+  "azure_connector": "not configured",
+  "notes": "Do not connect to the loopback server from Azure or distribute approval, execution, or verification credentials to an agent."
+}
