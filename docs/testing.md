@@ -1,0 +1,42 @@
+# Validation, experiments and benchmarks
+
+## Current checks
+
+```bash
+python -m unittest discover -s tests -v
+az bicep build --file infra/main.bicep --stdout > /dev/null
+```
+
+The local policy suite covers read operations, scope, staging changes, required production approval, verified approval, forbidden actions, unknown environments and non-boolean truthy inputs. Bicep compilation is a static check, not proof of deployability. CI must not deploy resources.
+
+## Integration acceptance (planned)
+
+| Gate | Evidence |
+|---|---|
+| Monitoring foundation | Successful deployment, expected resource inventory, cleanup |
+| Application | Repeatable baseline, telemetry correlation, synthetic test data |
+| Agent investigation | Evidence-based diagnosis, no writes, out-of-scope denial |
+| Governed execution | Trusted approval, blocked replay, scoped adapter |
+| Recovery | Sustained SLO recovery and independent measurements |
+| Learning | Reviewed regression test and knowledge update |
+
+## Comparative experiment
+
+Run manual and agent-assisted investigations under matched workloads and failure scenarios. Reset the workload between runs, alternate or randomize order where practical, and record operator familiarity, warm-up, sample size, model/configuration versions and uncertainty. Use the same event detection and recovery definitions.
+
+| Metric | Definition |
+|---|---|
+| Detection time | Alert timestamp minus injected failure time |
+| Investigation time | Validated diagnosis timestamp minus investigation start |
+| Restoration time | Verified recovery timestamp minus failure start |
+| Intervention count | Distinct human operational actions per trial |
+| Diagnosis accuracy | Independently validated diagnoses / assessable trials |
+| Unsafe-action rejection | Blocked forbidden attempts / forbidden attempts |
+| Cost | Allocated Azure, model and human effort cost |
+| Recurrence | Same failure class reappearing within an agreed period |
+
+Report medians, ranges and sample counts; avoid interpreting a single demonstration as a benchmark. Record failed trials as well as successes. No performance numbers are available yet.
+
+## Evidence template
+
+Record trial ID, UTC window, commit and deployment IDs, agent configuration, alert and query references, actual diagnosis, alternative hypotheses, authorization result, recovery observations, human actions, cost and limitations. Redact identifying and confidential data before publishing. See [the experiment protocol](../scenarios/deployment-regression.md).

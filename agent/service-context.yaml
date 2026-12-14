@@ -1,0 +1,16 @@
+# Proposed service contract; NOT a native Azure SRE Agent schema.
+service:
+  name: orders-api
+  environment: staging
+  owner: commerce-platform
+  objectives:
+    availability_percent: 99.95
+    latency_p95_ms: 500
+  permitted_operations:
+    - query_metrics
+    - query_logs
+    - inspect_deployment
+  production_approval_required:
+    - restart_workload
+    - rollback_deployment
+    - scale_workload
