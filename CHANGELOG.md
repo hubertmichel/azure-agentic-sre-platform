@@ -2,7 +2,17 @@
 
 All notable project changes should be recorded here. Entries distinguish implemented artifacts from planned or unverified integrations.
 
-## Unreleased — v0.2.0 Contoso lab
+## Unreleased — v0.3.0 Azure SRE Agent investigation kit
+
+- Opt-in CLI provisioning and read-only inspection scripts for a new isolated agent.
+- Scoped Reader and Monitoring Reader configuration, with Review fallback; no workload write grants.
+- Diagnostic instructions, subagent example, disabled incident response plan checklist and phase-comparison KQL.
+- Evidence template, local acceptance validator and seven unit tests; shell syntax checks in CI.
+- English end-to-end investigation and cleanup guide.
+
+Live Azure provisioning, telemetry, diagnosis and incident automation remain unverified. No measured results are claimed.
+
+## v0.2.0 Contoso lab (merged source; tag not asserted)
 
 - Minimal .NET 10 Orders API with synthetic data, health endpoint and version metadata.
 - Docker image and loopback-only Compose configuration.

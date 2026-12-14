@@ -13,5 +13,7 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m unittest discover -s tests -v
+      - run: bash -n scripts/provision-sre-agent.sh && bash -n scripts/inspect-sre-agent.sh
+      - run: python -m json.tool agent/subagents/contoso-triage.json > /dev/null
       - run: az bicep install
       - run: az bicep build --file infra/main.bicep --stdout > /dev/null

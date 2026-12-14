@@ -1,6 +1,6 @@
 # Azure Agentic SRE Platform
 
-> Planète IT · Reference architecture and incremental engineering lab · v0.2.0 development
+> Planète IT · Reference architecture and incremental engineering lab · v0.3.0 development
 
 Build a governed agentic Site Reliability Engineering platform with Azure SRE Agent, observability, independently enforced operational policies, and continuous reliability improvement. The fictional Contoso Retail workload provides a reproducible setting for exploring the transition from **Human Operated** to **Human Governed** operations.
 
@@ -12,7 +12,8 @@ Build a governed agentic Site Reliability Engineering platform with Azure SRE Ag
 | Local authorization decision example | Python implementation and unit tests |
 | Service context contract | Illustrative YAML |
 | Contoso Orders API, Docker, smoke and load tests | Implemented; CI and live telemetry verification pending |
-| Agent onboarding and incident automation | Planned |
+| Azure SRE Agent provisioning and read-only investigation kit | Scripts and documentation available; live trial pending |
+| Incident automation | Disabled-plan example only; separate approval required |
 | Hybrid and multicloud integration | Target design |
 | Operational benchmarks | Experiment protocol only; no measured results |
 
@@ -38,7 +39,7 @@ docker compose down
 
 See the [Contoso lab tutorial](docs/contoso-lab.md) for controlled degradation, recovery and optional telemetry export.
 
-For the optional cloud foundation, follow the [deployment guide](docs/deployment.md). Azure resources can incur charges. The template creates neither an agent nor a workload. No cloud deployment is initiated by the CI workflow.
+For the optional cloud foundation, follow the [deployment guide](docs/deployment.md). Azure resources can incur charges. The template creates neither an agent nor a workload. No cloud deployment is initiated by the CI workflow. To prepare the optional v0.3 agent trial, see the [first investigation lab](docs/agent-investigation-lab.md); provisioning requires separate explicit approval.
 
 ## Documentation
 
@@ -49,6 +50,7 @@ For the optional cloud foundation, follow the [deployment guide](docs/deployment
 | [Contoso Retail](docs/contoso-retail.md) | Target workload and service objectives |
 | [Contoso lab](docs/contoso-lab.md) | Run baseline, degradation, recovery and optional Azure telemetry |
 | [Azure SRE Agent onboarding](docs/agent-onboarding.md) | Read-only first investigation |
+| [Agent investigation lab](docs/agent-investigation-lab.md) | Provisioning, scoped access, diagnosis and evidence |
 | [Observability](docs/observability.md) | Telemetry, KQL and verification |
 | [Governance](docs/governance.md) | Policy, approval and execution model |
 | [Extensions](docs/extensions.md) | Skills, MCP and hybrid integrations |

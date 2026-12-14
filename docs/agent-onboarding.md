@@ -1,6 +1,6 @@
-# Azure SRE Agent onboarding (planned v0.3)
+# Azure SRE Agent onboarding (v0.3)
 
-The current monitoring template and local Contoso lab do not deploy an agent. The instructions below define a separate, optional onboarding activity. Product screens, supported regions, billing and required roles may evolve; follow the [official setup guide](https://learn.microsoft.com/en-us/azure/sre-agent/create-and-set-up).
+The current monitoring template and local Contoso lab do not automatically deploy an agent. The separate [v0.3 investigation lab](agent-investigation-lab.md) provides opt-in CLI provisioning, a manual trial and evidence checks. The instructions below define a separate, optional onboarding activity. Product screens, supported regions, billing and required roles may evolve; follow the [official setup guide](https://learn.microsoft.com/en-us/azure/sre-agent/create-and-set-up).
 
 ## Before provisioning
 
@@ -23,7 +23,7 @@ Example instruction (project guidance, not security enforcement):
 
 ## Incident response
 
-After manual investigation passes, connect an approved incident source and configure a narrowly matching test response plan. Explicitly select Review mode; do not rely on defaults. Check tool-level access and external execution paths independently. A review workflow is not a substitute for resource authorization.
+After manual investigation passes, consider a separately approved incident source and narrowly matching test response plan. Azure Monitor alert management may require write permissions beyond the strict read-only lab; keep automatic routing disabled for v0.3. See the [disabled plan checklist](../agent/response-plans/contoso-latency.md). Explicitly select Review mode; do not rely on defaults. Check tool-level access and external execution paths independently. A review workflow is not a substitute for resource authorization.
 
 ## Evidence and acceptance
 
