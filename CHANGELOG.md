@@ -2,14 +2,23 @@
 
 All notable project changes should be recorded here. Entries distinguish implemented artifacts from planned or unverified integrations.
 
-## Unreleased — v0.7.0 Hybrid and multicloud federation
+## Unreleased — v0.8.0 Chaos engineering and reliability learning
+
+- Seven bounded, opt-in in-memory fault scenarios over the existing federation and two logical recovery checks.
+- Repeated trial suite, machine-readable synthetic evidence, expected negative recovery outcomes and cleanup gates.
+- Reviewed NRHI record grouping, deduplication and draft prevention candidates without automatic actions.
+- Twenty-seven additional tests, CI evidence artifact, English lab guide and reliability-learning skill.
+
+CI verification pending. No live cloud fault injection, real agent evaluation, measured human intervention or production SLO claim.
+
+## v0.7.0 Hybrid and multicloud federation (merged source; tag not asserted)
 
 - Four synthetic provider adapters and a normalized read-only inventory contract.
 - Authenticated loopback HTTP simulator for AWS and on-premises, with distinct credentials and exact scope enforcement.
 - Cross-environment dependency correlation with explicit freshness and unavailable-data handling; no causal or remediation claims.
 - CLI, twenty-one additional unit/HTTP tests (including malformed HTTP reply isolation), English lab guide, hybrid skill and illustrative connector mapping.
 
-CI validation is pending. No real cloud or on-premises account, remote connector or workload mutation is configured.
+The 76-test suite passed after the malformed HTTP fixes. No real cloud or on-premises account, remote connector or workload mutation is configured.
 
 ## v0.6.0 Governed remediation (merged source; tag not asserted)
 
