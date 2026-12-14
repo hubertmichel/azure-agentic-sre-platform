@@ -1,5 +1,5 @@
 """Normalize and correlate read-only observations from independently scoped adapters."""
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from datetime import datetime, timedelta, timezone
 import json
 import math
@@ -89,7 +89,7 @@ class NoRedirect(urllib.request.HTTPRedirectHandler):
 class LoopbackAdapter:
     provider: str
     port: int
-    token: str
+    token: str = field(repr=False)
 
     def __post_init__(self):
         if (self.provider not in ("aws", "onprem") or type(self.port) is not int
