@@ -2,6 +2,7 @@ from copy import deepcopy
 import unittest
 from unittest.mock import patch
 
+from hybrid.federation import Federation
 from reliability.chaos import (
     SCENARIOS, SyntheticLab, healthy, run_suite, run_trial,
 )
@@ -90,15 +91,30 @@ class ChaosTests(unittest.TestCase):
 
     def test_cleanup_on_observation_exception(self):
         original_clear = SyntheticLab.clear
+        original_correlate = Federation.correlate
+        observed = []
         cleared = []
+
+        def fail_after_injection(fed, at):
+            lab = fed.adapters["aws"].lab
+            observed.append((lab.fault, lab.affected))
+            if len(observed) == 2:
+                self.assertEqual((lab.fault, lab.affected), ("outage", ("aws",)))
+                raise RuntimeError("observation failed after injection")
+            return original_correlate(fed, at)
+
         def track_clear(lab):
+            before = (lab.fault, lab.affected)
             original_clear(lab)
-            cleared.append((lab.fault, lab.affected))
+            cleared.append((before, (lab.fault, lab.affected)))
+
         with patch.object(SyntheticLab, "clear", track_clear), \
-                patch("reliability.chaos.observe", side_effect=RuntimeError("test")):
-            with self.assertRaises(RuntimeError):
+                patch.object(Federation, "correlate", fail_after_injection):
+            with self.assertRaisesRegex(RuntimeError, "observation failed after injection"):
                 self.run_case("provider-outage")
-        self.assertEqual(cleared, [(None, ())])
+
+        self.assertEqual(observed, [(None, ()), ("outage", ("aws",))])
+        self.assertEqual(cleared, [(("outage", ("aws",)), (None, ()))])
 
     def test_independent_gate_checks_raw_health(self):
         report = self.run_case("dependency-latency")["baseline"]
