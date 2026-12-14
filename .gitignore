@@ -3,6 +3,7 @@ __pycache__/
 .venv/
 .env
 .env.*
+remediation/private/
 evidence/private/
 *.trial.local.json
 *.bicepparam.local
