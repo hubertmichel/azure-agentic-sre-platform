@@ -18,4 +18,6 @@ The v0.5 MCP server uses a single ephemeral lab bearer secret, loopback-only bin
 
 The v0.6 control plane is loopback-only, uses four distinct shared lab secrets, and denies execution unless explicitly enabled. Protect the private SQLite directory and host; local users with direct access to the state or server secrets are outside the lab's isolation guarantees. The audit table is not tamper-proof. Never expose this listener remotely or give an agent the human approval, executor or verifier credential. No cloud execution adapter is included. See [governed remediation lab](docs/governed-remediation-lab.md).
 
+The v0.7 hybrid simulator is loopback-only and uses separate AWS and on-premises lab tokens. The broker and upstream enforce exact provider, scope and resource tuples; the adapter disables redirects and environment proxies and rejects malformed upstream data. No live provider credentials should be used with it. Unavailable observations do not fall back to fixtures in HTTP mode. See [hybrid lab](docs/hybrid-multicloud-lab.md).
+
 Stop testing and revoke affected access if a suspected exposure occurs. Follow your organization's incident process.
