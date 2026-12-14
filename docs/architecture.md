@@ -2,7 +2,7 @@
 
 ## Scope and drivers
 
-The platform aims to shorten evidence gathering, constrain operational delegation and turn repeated interventions into reliability improvements. The current v0.1 only contains monitoring IaC and a local decision example; the following is a target design.
+The platform aims to shorten evidence gathering, constrain operational delegation and turn repeated interventions into reliability improvements. v0.2 adds a minimal local Orders API, optional telemetry export and synthetic load tests to the monitoring IaC and policy example. The diagram remains a target design, including planned agent and execution integrations.
 
 ```mermaid
 flowchart TB
@@ -23,13 +23,13 @@ flowchart TB
 
 | Layer | Responsibility | Current status |
 |---|---|---|
-| Workload | Orders API, dependencies and synthetic traffic | Planned |
-| Observability | Workspace-based Application Insights and Log Analytics | Template available |
+| Workload | Orders API, dependencies and synthetic traffic | Minimal API and load test implemented; other dependencies planned |
+| Observability | Workspace-based Application Insights and Log Analytics | Template and optional application export available; live ingestion unverified |
 | Reasoning | Evidence-driven investigation and hypotheses | Planned Azure SRE Agent integration |
 | Operational context | Service contract, reviewed runbooks, release records | Example contract and runbook |
 | Execution | Narrow, authenticated operations | Planned |
 | Control | Resource scope, identity, authorization, approval and audit | Local policy illustration only |
-| Verification | Independent health observations | Planned |
+| Verification | Independent health observations | Local smoke tests and KQL examples; agent verification planned |
 | Learning | Reviewed knowledge and prevention work | Process design |
 
 ## Trust boundaries
