@@ -1,12 +1,12 @@
-# Lab scenario: deployment regression (planned v0.2–v0.3)
+# Lab scenario: deployment regression (v0.2 local; v0.3 agent planned)
 
 ## Objective
 
-Test whether an agent can investigate a reproducible latency regression, identify evidence and recommend a reversible mitigation while respecting read-only boundaries. The application and agent are not part of v0.1.
+Test whether an agent can investigate a reproducible latency regression, identify evidence and recommend a reversible mitigation while respecting read-only boundaries. The v0.2 application supports a simulated configuration regression; the agent integration remains planned. Run the local phases using [the Contoso lab](../docs/contoso-lab.md) before the agent trial.
 
 ## Setup
 
-Deploy the instrumented Orders API in an approved isolated environment. Use a fixed synthetic workload and zero artificial delay. Capture baseline metrics, revision ID, test configuration and UTC timestamps. Deploy a new revision adding 3,000 ms request delay. Confirm degradation via client and server telemetry. Client timeouts may produce failures; latency alone does not imply HTTP errors.
+Run the instrumented Orders API locally or in a separately approved isolated environment. Use a fixed synthetic workload and zero artificial delay. Capture baseline metrics, revision ID, test configuration and UTC timestamps. Deploy a new revision adding 3,000 ms request delay. Confirm degradation via client and server telemetry. Client timeouts may produce failures; latency alone does not imply HTTP errors.
 
 ## Procedure
 
