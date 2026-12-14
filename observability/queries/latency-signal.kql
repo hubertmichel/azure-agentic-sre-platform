@@ -1,0 +1,7 @@
+// Candidate signal for a future scheduled-query alert. Tune window and count.
+AppRequests
+| where TimeGenerated > ago(5m)
+| where AppRoleName == "orders-api"
+| where Name endswith "/orders"
+| summarize Requests=sum(ItemCount), P95Ms=percentilew(DurationMs, ItemCount, 95)
+| where Requests >= 10 and P95Ms > 500
