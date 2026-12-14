@@ -1,0 +1,16 @@
+// Replace the example time range with the actual approved UTC trial window.
+// Restrict workspace context to the dedicated lab Application Insights resource.
+let startTime = datetime(2026-01-01T10:00:00Z);
+let endTime = datetime(2026-01-01T11:00:00Z);
+AppRequests
+| where TimeGenerated >= startTime and TimeGenerated < endTime
+| where AppRoleName == "orders-api"
+| where Name endswith "/orders"
+| where AppVersion in ("baseline", "degraded", "recovered")
+| summarize Requests=sum(ItemCount),
+            Failures=sumif(ItemCount, Success == false),
+            P95Ms=percentilew(DurationMs, ItemCount, 95),
+            FirstSeen=min(TimeGenerated), LastSeen=max(TimeGenerated)
+    by AppVersion
+| extend FailurePct=iff(Requests > 0, 100.0 * Failures / Requests, real(null))
+| order by FirstSeen asc
