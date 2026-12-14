@@ -45,6 +45,7 @@ def main():
     p.add_argument("id")
     sub.add_parser("audit")
     sub.add_parser("state")
+    sub.add_parser("probe")
     args = parser.parse_args()
     if args.command == "propose":
         result = request("proposer", "/propose", {
@@ -68,6 +69,10 @@ def main():
             samples.append(round(duration, 3))
         result = request("verifier", "/verify", {
             "id": args.id, "generation": generation, "samples_ms": samples})
+    elif args.command == "probe":
+        start = time.monotonic()
+        result = request("verifier", "/probe")
+        result["observed_ms"] = round((time.monotonic() - start) * 1000, 3)
     elif args.command == "status":
         result = request("approver", "/actions/" + args.id)
     elif args.command == "audit":
