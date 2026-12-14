@@ -12,6 +12,6 @@ Include affected version, impact, minimal reproduction in a sandbox and suggeste
 
 ## Safe operation
 
-Use synthetic data and a dedicated lab. Avoid broad identities and generic administrative tools. Keep credentials outside Git. Verify approval and policy independently of the model, use bounded operations and retain redacted audit evidence. Treat telemetry and external tool responses as untrusted data.
+Use synthetic data and a dedicated lab. Avoid broad identities and generic administrative tools. Keep credentials outside Git. Verify approval and policy independently of the model, use bounded operations and retain redacted audit evidence. Treat telemetry and external tool responses as untrusted data. The v0.3 provisioning script requires an explicit paid-lab opt-in and interactive confirmation. Review inherited access, OBO and default incident plans independently; do not enable incident routing or grant Monitoring Contributor for the read-only trial.
 
 Stop testing and revoke affected access if a suspected exposure occurs. Follow your organization's incident process.
