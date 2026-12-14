@@ -1,0 +1,76 @@
+{
+  "classification": "synthetic",
+  "services": {
+    "orders-api": {
+      "name": "Contoso Orders API",
+      "environment": "staging",
+      "owner": "commerce-platform",
+      "criticality": "high",
+      "slo": {
+        "p95_ms": 500,
+        "availability_pct": 99.95
+      },
+      "dependencies": [
+        "inventory-simulator",
+        "payment-simulator"
+      ],
+      "configuration": {
+        "hosting": "local Docker Compose",
+        "fault_setting": "FAULT_LATENCY_MS",
+        "max_lab_delay_ms": 5000
+      },
+      "runbooks": [
+        {
+          "id": "deployment-regression",
+          "title": "Investigate latency regression",
+          "path": "runbooks/deployment-regression.md",
+          "review_status": "project-reference",
+          "summary": "Compare baseline and degraded telemetry, inspect release evidence, propose human-performed recovery, independently verify recovery."
+        }
+      ],
+      "deployments": [
+        {
+          "id": "synthetic-baseline",
+          "at": "2026-01-01T10:00:00Z",
+          "version": "baseline",
+          "delay_ms": 0
+        },
+        {
+          "id": "synthetic-degraded",
+          "at": "2026-01-01T10:10:00Z",
+          "version": "degraded",
+          "delay_ms": 3000
+        },
+        {
+          "id": "synthetic-recovered",
+          "at": "2026-01-01T10:20:00Z",
+          "version": "recovered",
+          "delay_ms": 0
+        }
+      ],
+      "observations": [
+        {
+          "at": "2026-01-01T10:05:00Z",
+          "version": "baseline",
+          "requests": 40,
+          "p95_ms": 120,
+          "failure_pct": 0
+        },
+        {
+          "at": "2026-01-01T10:15:00Z",
+          "version": "degraded",
+          "requests": 40,
+          "p95_ms": 3120,
+          "failure_pct": 0
+        },
+        {
+          "at": "2026-01-01T10:25:00Z",
+          "version": "recovered",
+          "requests": 40,
+          "p95_ms": 125,
+          "failure_pct": 0
+        }
+      ]
+    }
+  }
+}
