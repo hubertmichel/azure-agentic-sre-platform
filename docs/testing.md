@@ -17,6 +17,10 @@ The Contoso API workflow builds the Docker image once, then exercises baseline, 
 
 The local evidence validator and seven unit tests check completeness and proposed lab thresholds. Run `python -m unittest discover -s tests -v`. Use the [private evidence template](../evidence/README.md) only with real observations. Synthetic test fixtures are not measurements. CI also syntax-checks the Bash scripts without Azure credentials. Follow the [investigation lab](agent-investigation-lab.md) for independent review of actual telemetry, audit and permissions.
 
+## Specialized workflow validation (v0.4)
+
+Run `python tools/check_handoff.py` and `python -m unittest discover -s tests -v`. Eleven new unit tests cover catalog references, synthetic handoffs, missing evidence, out-of-scope requests, write requests, the human recovery gate, independent verification and draft-only knowledge. These are offline contract checks, not evaluations of live model behavior. See [the multi-agent lab](multi-agent-lab.md) for live playground test cases.
+
 ## Integration acceptance (pending)
 
 | Gate | Evidence |
