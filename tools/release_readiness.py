@@ -30,6 +30,16 @@ def valid_key(value):
     return isinstance(value, str) and KEY.fullmatch(value) is not None
 
 
+def reject_duplicate_keys(pairs):
+    """Reject ambiguous JSON evidence before it becomes a dictionary."""
+    result = {}
+    for key, value in pairs:
+        if key in result:
+            raise ValueError("duplicate_json_key")
+        result[key] = value
+    return result
+
+
 def evaluate(manifest):
     if not isinstance(manifest, dict) or set(manifest) != {"commit", "records"}:
         raise ValueError("invalid_manifest")
@@ -75,7 +85,7 @@ def main():
             raw = stream.read(1024 * 1024 + 1)
         if len(raw) > 1024 * 1024:
             raise ValueError("manifest_too_large")
-        result = evaluate(json.loads(raw))
+        result = evaluate(json.loads(raw, object_pairs_hook=reject_duplicate_keys))
     except (OSError, ValueError, RecursionError) as exc:
         parser.exit(2, f"Rejected: {exc}\n")
     print(json.dumps(result, indent=2))
