@@ -37,4 +37,4 @@ jobs:
           rc=$?
           set -e
           docker rm -f orders-api-invalid >/dev/null 2>&1 || true
-          test "$rc" -ne 0 && test "$rc" -ne 124 && test "$rc" -ne 125
+          test "$rc" -ne 0 && test "$rc" -ne 124 && test "$rc" -ne 125 && test "$rc" -ne 126 && test "$rc" -ne 127
