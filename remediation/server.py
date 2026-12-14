@@ -32,7 +32,7 @@ def no_duplicates(pairs):
     return result
 
 
-def make_server(control, tokens, port=PORT, stopped=False):
+def make_server(control, tokens, port=PORT, stopped=True):
     validate_tokens(tokens)
     expected = {role: ("Bearer " + token).encode() for role, token in tokens.items()}
 
