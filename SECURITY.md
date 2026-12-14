@@ -20,4 +20,6 @@ The v0.6 control plane is loopback-only, uses four distinct shared lab secrets, 
 
 The v0.7 hybrid simulator is loopback-only and uses separate AWS and on-premises lab tokens. The broker and upstream enforce exact provider, scope and resource tuples; the adapter disables redirects and environment proxies and rejects malformed upstream data. No live provider credentials should be used with it. Unavailable observations do not fall back to fixtures in HTTP mode. See [hybrid lab](docs/hybrid-multicloud-lab.md).
 
+The v0.8 chaos suite permits only seven fixed synthetic scenarios and requires explicit opt-in. It changes fresh in-memory fixture state only, with cleanup on failure; no cloud credentials or external target are accepted. NRHI inputs are local reviewed records and reports are draft-only. Keep real records private; the example data is fictional. See [chaos lab](docs/chaos-reliability-lab.md).
+
 Stop testing and revoke affected access if a suspected exposure occurs. Follow your organization's incident process.
