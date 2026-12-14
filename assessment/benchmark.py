@@ -1,5 +1,6 @@
 """Compare explicitly reviewed matched trials without hiding failures."""
 from collections import defaultdict
+from fractions import Fraction
 import re
 from statistics import median
 
@@ -152,7 +153,7 @@ def project_roi(report, annual_trials, investment_cents):
     if type(pairs) is not int or pairs < 1:
         raise ValueError("invalid_pair_count")
     # Integer rational arithmetic, rounded once at reporting time.
-    annual = round(report["economics"]["net_cost_saving_cents"] * annual_trials / pairs)
+    annual = round(Fraction(report["economics"]["net_cost_saving_cents"] * annual_trials, pairs))
     net = annual - investment_cents
     return {"classification": report["classification"], "currency": report["currency"],
             "annual_trials_assumption": annual_trials, "one_time_investment_cents": investment_cents,
