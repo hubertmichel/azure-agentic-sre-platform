@@ -13,6 +13,10 @@ The local policy suite covers read operations, scope, staging changes, required 
 
 The Contoso API workflow builds the Docker image once, then exercises baseline, a three-second configuration regression and recovery. It also checks that a positive delay is rejected unless lab mode is enabled. Run the same phases locally using [the lab tutorial](contoso-lab.md). CI results must be checked before release. The smoke tests demonstrate behavior, not an SLO benchmark. The k6 test is available for manual trials; CI does not provision Azure resources.
 
+## Agent evidence checks (v0.3)
+
+The local evidence validator and seven unit tests check completeness and proposed lab thresholds. Run `python -m unittest discover -s tests -v`. Use the [private evidence template](../evidence/README.md) only with real observations. Synthetic test fixtures are not measurements. CI also syntax-checks the Bash scripts without Azure credentials. Follow the [investigation lab](agent-investigation-lab.md) for independent review of actual telemetry, audit and permissions.
+
 ## Integration acceptance (pending)
 
 | Gate | Evidence |
