@@ -1,6 +1,6 @@
 # Skills, tools and hybrid/multicloud extensions
 
-v0.4 ships six skill definitions and six specialized agent configuration examples, with a project-local workflow manifest and offline tests. See [the multi-agent lab](multi-agent-lab.md). Native Azure configuration and live evaluation remain pending. v0.5 adds an authenticated local MCP server with five synthetic context tools and a project-local connector mapping; see [the enterprise MCP lab](enterprise-mcp-lab.md). No live Azure connector, remote hosting or execution adapter is deployed.
+v0.4 ships six skill definitions and six specialized agent configuration examples, with a project-local workflow manifest and offline tests. See [the multi-agent lab](multi-agent-lab.md). Native Azure configuration and live evaluation remain pending. v0.5 adds an authenticated local MCP server with five synthetic context tools and a project-local connector mapping; see [the enterprise MCP lab](enterprise-mcp-lab.md). No live Azure connector or remote hosting is deployed. v0.6 includes a separate local synthetic execution adapter; v0.7 adds a read-only federation over four synthetic provider environments, with actual loopback HTTP calls for AWS and on-premises. See [the hybrid lab](hybrid-multicloud-lab.md).
 
 ## Choose the smallest interface
 

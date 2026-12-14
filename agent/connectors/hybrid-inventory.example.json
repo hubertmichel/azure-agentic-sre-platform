@@ -1,0 +1,23 @@
+{
+  "kind": "project-local-reference",
+  "status": "illustrative-not-importable",
+  "classification": "synthetic",
+  "commands": [
+    "inventory",
+    "read",
+    "correlate"
+  ],
+  "providers": {
+    "azure": "fixture",
+    "aws": "authenticated-loopback-http",
+    "kubernetes": "fixture",
+    "onprem": "authenticated-loopback-http"
+  },
+  "approved_roles": [
+    "triage",
+    "diagnostic",
+    "verification"
+  ],
+  "writes": false,
+  "azure_connector": "not configured"
+}

@@ -2,7 +2,16 @@
 
 All notable project changes should be recorded here. Entries distinguish implemented artifacts from planned or unverified integrations.
 
-## Unreleased — v0.6.0 Governed remediation
+## Unreleased — v0.7.0 Hybrid and multicloud federation
+
+- Four synthetic provider adapters and a normalized read-only inventory contract.
+- Authenticated loopback HTTP simulator for AWS and on-premises, with distinct credentials and exact scope enforcement.
+- Cross-environment dependency correlation with explicit freshness and unavailable-data handling; no causal or remediation claims.
+- CLI, twenty-one additional unit/HTTP tests (including malformed HTTP reply isolation), English lab guide, hybrid skill and illustrative connector mapping.
+
+CI validation is pending. No real cloud or on-premises account, remote connector or workload mutation is configured.
+
+## v0.6.0 Governed remediation (merged source; tag not asserted)
 
 - Local standard-library HTTP action gateway with four distinct bearer-authenticated roles and default-off execution.
 - Canonical proposal digest, expiring stored approval, exact operation allowlist and one-target impact limit.
@@ -10,7 +19,7 @@ All notable project changes should be recorded here. Entries distinguish impleme
 - Separate verification client measuring actual local probe latency; failed verification is not silently retried.
 - Nineteen new unit/HTTP tests, including default-off gateway and malformed digest regression tests; English lab guide, proposal-only skill and illustrative connector mapping.
 
-CI results are pending. The simulated workload is separate from the Contoso .NET service. No Azure resource or live agent execution is claimed.
+CI passed all three workflows and 55 tests after the Copilot fixes. The simulated workload is separate from the Contoso .NET service. No Azure resource or live agent execution is claimed.
 
 ## v0.5.0 Enterprise MCP context (merged source; tag not asserted)
 

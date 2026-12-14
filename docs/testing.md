@@ -29,6 +29,10 @@ Ten additional dependency-free catalog unit tests check the five read-only opera
 
 The standard-library remediation suite adds 19 tests for scope, parameters, digest binding, distinct roles, approval expiry, default-off execution logic (including programmatic HTTP gateway creation), malformed digest rejection and audit, durable idempotency, concurrent proposals, verification order and negative cases. A loopback HTTP test observes the synthetic workload's degraded and restored latency through a separate verifier. Run `python -m unittest discover -s tests -v`. These checks cover a local SQLite adapter only; no Azure authorization, actual .NET workload rollback or production SLO is asserted. See [the remediation lab](governed-remediation-lab.md).
 
+## Hybrid federation checks (v0.7)
+
+Twenty-one additional standard-library tests cover the four provider scopes, normalized record validation, stale/future evidence, candidate-only correlation, distinct upstream credentials, cross-provider denial, read-only HTTP methods and real loopback transport. Unavailable HTTP providers, including malformed status lines and truncated chunked replies, produce incomplete results without fallback to fixture data; unaffected providers remain available. Run `python -m unittest discover -s tests -v`. See [the hybrid lab](hybrid-multicloud-lab.md). These checks validate synthetic environments only; live provider identities, real telemetry and native agent integration remain pending.
+
 ## Integration acceptance (pending)
 
 | Gate | Evidence |
