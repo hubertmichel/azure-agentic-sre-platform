@@ -1,0 +1,40 @@
+name: Contoso API
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Build container
+        run: docker build -t orders-api:ci applications/orders-api
+      - name: Baseline, degradation and recovery
+        shell: bash
+        run: |
+          set -euo pipefail
+          trap 'docker rm -f orders-api-ci >/dev/null 2>&1 || true' EXIT
+          run_phase() {
+            docker rm -f orders-api-ci >/dev/null 2>&1 || true
+            docker run -d --name orders-api-ci -p 127.0.0.1:18080:8080 -e LAB_MODE=true -e APP_VERSION="$1" -e FAULT_LATENCY_MS="$2" orders-api:ci
+            python tests/smoke_orders.py --url http://127.0.0.1:18080 --version "$1" --delay-ms "$2" || { docker logs orders-api-ci; return 1; }
+          }
+          run_phase baseline 0
+          run_phase degraded 3000
+          run_phase recovered 0
+      - name: Reject unsafe fault settings
+        shell: bash
+        run: |
+          set -euo pipefail
+          set +e
+          timeout 20s docker run --rm --name orders-api-invalid -e FAULT_LATENCY_MS=3000 orders-api:ci
+          rc=$?
+          set -e
+          docker rm -f orders-api-invalid >/dev/null 2>&1 || true
+          test "$rc" -ne 0 && test "$rc" -ne 124 && test "$rc" -ne 125
