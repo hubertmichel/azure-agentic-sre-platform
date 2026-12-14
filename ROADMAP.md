@@ -10,7 +10,7 @@ The project uses incremental release gates; dates are deliberately not committed
 | v0.4 | Specialized reasoning and skills | Reviewed tool boundaries and repeatable evaluations |
 | v0.5 | MCP and external context adapters | Authenticated read-only integration and negative tests |
 | v0.6 | Governed remediation | Approval verification, denial, replay protection, recovery checks |
-| v0.7 | Hybrid and multicloud lab | One validated external target, explicit trust boundaries |
+| v0.7 | Hybrid and multicloud lab | Validated synthetic HTTP provider boundary, normalized inventory and explicit trust boundaries; live external target remains a separate gate |
 | v0.8 | Reliability and chaos scenarios | Repeated controlled trials, cleanup and evidence |
 | v0.9 | Benchmarks and security review | Transparent cost, performance and risk results |
 | v1.0 | Documented reference implementation | Reproducible deployment, tested scope and limitations |
