@@ -1,1 +1,54 @@
-# azure-agentic-sre-platform
+# Azure Agentic SRE Platform
+
+> Planète IT · Reference architecture and incremental engineering lab · v0.1.0 draft
+
+Build a governed agentic Site Reliability Engineering platform with Azure SRE Agent, observability, independently enforced operational policies, and continuous reliability improvement. The fictional Contoso Retail workload provides a reproducible setting for exploring the transition from **Human Operated** to **Human Governed** operations.
+
+## What is available today?
+
+| Capability | Status |
+|---|---|
+| Monitoring foundation (Log Analytics and Application Insights) | Bicep template; Azure deployment not yet verified |
+| Local authorization decision example | Python implementation and unit tests |
+| Service context contract | Illustrative YAML |
+| Agent onboarding, Contoso API, incident automation | Planned |
+| Hybrid and multicloud integration | Target design |
+| Operational benchmarks | Experiment protocol only; no measured results |
+
+This is an independent community project, not an official Microsoft product. No endorsement is implied. Do not deploy it to production.
+
+## Start here
+
+Requires Python 3.11+ for the local example. No Azure account is needed for these tests.
+
+```bash
+git clone https://github.com/hubertmichel/azure-agentic-sre-platform.git
+cd azure-agentic-sre-platform
+python -m unittest discover -s tests -v
+```
+
+For the optional cloud foundation, follow the [deployment guide](docs/deployment.md). Azure resources can incur charges. The template creates neither an agent nor a workload. No cloud deployment is initiated by the CI workflow.
+
+## Documentation
+
+| Guide | Purpose |
+|---|---|
+| [Architecture](docs/architecture.md) | Components, trust boundaries, data flows and decisions |
+| [Deployment](docs/deployment.md) | Sandbox prerequisites, Bicep, cost and cleanup |
+| [Contoso Retail](docs/contoso-retail.md) | Target workload and service objectives |
+| [Azure SRE Agent onboarding](docs/agent-onboarding.md) | Read-only first investigation |
+| [Observability](docs/observability.md) | Telemetry, KQL and verification |
+| [Governance](docs/governance.md) | Policy, approval and execution model |
+| [Extensions](docs/extensions.md) | Skills, MCP and hybrid integrations |
+| [Reliability learning](docs/reliability-learning.md) | NRHI and ZeroOps |
+| [Testing and benchmarks](docs/testing.md) | Validation and evidence collection |
+| [Troubleshooting](docs/troubleshooting.md) | Common failure modes |
+| [Roadmap](ROADMAP.md) | Incremental milestones and release gates |
+| [Deployment regression runbook](runbooks/deployment-regression.md) | Investigation and recovery |
+| [Experiment protocol](scenarios/deployment-regression.md) | Reproducible future lab |
+| [Contributing](CONTRIBUTING.md) / [Security](SECURITY.md) | Collaboration and disclosure |
+| [Changelog](CHANGELOG.md) | Change history |
+
+**Core principle:** the agent operates, the human governs, the enterprise learns.
+
+See the [official Azure SRE Agent documentation](https://learn.microsoft.com/en-us/azure/sre-agent/) for the current product behavior, prerequisites and availability. Repository designs are identified separately from native Microsoft features.
