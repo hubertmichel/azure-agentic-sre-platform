@@ -138,16 +138,17 @@ class HTTPTests(unittest.TestCase):
         self.addCleanup(temp.cleanup)
         self.control = ControlPlane(Path(temp.name) / "http.sqlite3")
         self.tokens = {role: str(i) * 43 for i, role in enumerate(ROLES, 1)}
-        self.server = make_server(self.control, self.tokens, port=0)
-        self.thread = threading.Thread(target=self.server.serve_forever, daemon=True)
-        self.thread.start()
-        self.addCleanup(self.stop)
-        self.base = f"http://127.0.0.1:{self.server.server_port}"
+    def start_server(self, **kwargs):
+        server = make_server(self.control, self.tokens, port=0, **kwargs)
+        thread = threading.Thread(target=server.serve_forever, daemon=True)
+        thread.start()
+        self.addCleanup(self.stop, server, thread)
+        self.base = f"http://127.0.0.1:{server.server_port}"
 
-    def stop(self):
-        self.server.shutdown()
-        self.server.server_close()
-        self.thread.join(timeout=5)
+    def stop(self, server, thread):
+        server.shutdown()
+        server.server_close()
+        thread.join(timeout=5)
 
     def call(self, role, path, body=None):
         headers = {}
@@ -169,13 +170,47 @@ class HTTPTests(unittest.TestCase):
             validate_tokens({role: "x" * 43 for role in ROLES})
 
     def test_authentication_and_role_boundary(self):
+        self.start_server(stopped=False)
         self.assertEqual(self.call(None, "/state")[0], 401)
         _, action = self.call("proposer", "/propose", proposal())
         self.assertEqual(self.call("proposer", "/approve", reference(action))[0], 403)
         self.assertEqual(self.call("executor", "/execute", reference(action))[0], 403)
         self.assertEqual(self.call("proposer", "/audit")[0], 403)
 
+    def test_default_gateway_blocks_execution(self):
+        self.start_server()
+        _, action = self.call("proposer", "/propose", proposal())
+        self.assertEqual(self.call("approver", "/approve", reference(action))[0], 200)
+        self.assertEqual(self.call("executor", "/execute", reference(action)),
+                         (403, {"error": "execution_disabled"}))
+        self.assertEqual(self.control.state()["generation"], 1)
+        self.assertEqual(self.control.state()["delay_ms"], 3000)
+        self.assertEqual(self.control.get(action["id"])["status"], "approved")
+        self.assertTrue(any(e["event"] == "rejected" and e["actor"] == "executor"
+                            and e["detail"] == "execution_disabled" for e in self.control.audit_events()))
+
+    def test_malformed_digests_are_rejected_and_audited(self):
+        self.start_server(stopped=False)
+        _, action = self.call("proposer", "/propose", proposal())
+        invalid = ["\ud800", "a" * 63, "A" * 64, "g" * 64, "0" * 64, None, 123, []]
+        for role, route, expected_status in [("approver", "/approve", "proposed"),
+                                             ("executor", "/execute", "approved")]:
+            if role == "executor":
+                self.assertEqual(self.call("approver", "/approve", reference(action))[0], 200)
+            for digest in invalid:
+                with self.subTest(role=role, digest=repr(digest)):
+                    self.assertEqual(self.call(role, route, {"id": action["id"], "digest": digest}),
+                                     (403, {"error": "digest_mismatch"}))
+                    self.assertEqual(self.control.get(action["id"])["status"], expected_status)
+            rejected = [e for e in self.control.audit_events() if e["event"] == "rejected"
+                        and e["actor"] == role and e["detail"] == "digest_mismatch"]
+            self.assertEqual(len(rejected), len(invalid))
+        self.assertEqual(self.control.state()["generation"], 1)
+        self.assertEqual(self.control.state()["delay_ms"], 3000)
+        self.assertEqual(self.call("executor", "/execute", reference(action))[1]["status"], "executed")
+
     def test_end_to_end_real_local_probe(self):
+        self.start_server(stopped=False)
         start = time.monotonic()
         status, degraded = self.call("verifier", "/probe")
         self.assertEqual(status, 200)
