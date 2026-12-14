@@ -2,7 +2,16 @@
 
 All notable project changes should be recorded here. Entries distinguish implemented artifacts from planned or unverified integrations.
 
-## Unreleased — v0.8.0 Chaos engineering and reliability learning
+## Unreleased — v0.9.0 Operational assessment
+
+- Reviewed matched-trial benchmark engine with recovery, diagnosis, NRHI, human intervention, governance and safety indicators.
+- Integer-cent cost accounting across all outcomes, optional one-year ROI and payback scenarios, explicit sample counts and undefined denominators.
+- Twelve-control security checklist with blocked/incomplete states and no certification claim.
+- Static HTML and JSON executive reports, fictional examples, 28 additional tests and CI report artifacts.
+
+CI verification pending. No measured Azure costs, agent performance or independently verified security certification is claimed.
+
+## v0.8.0 Chaos engineering and reliability learning (merged source; tag not asserted)
 
 - Seven bounded, opt-in in-memory fault scenarios over the existing federation and two logical recovery checks.
 - Repeated trial suite, machine-readable synthetic evidence, expected negative recovery outcomes and cleanup gates.
