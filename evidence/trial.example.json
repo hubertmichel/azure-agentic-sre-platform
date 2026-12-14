@@ -1,0 +1,24 @@
+{
+  "trial_id": "example-not-a-real-trial",
+  "phases": {
+    "baseline": {
+      "requests": null,
+      "p95_ms": null,
+      "failure_pct": null
+    },
+    "degraded": {
+      "requests": null,
+      "p95_ms": null,
+      "failure_pct": null
+    },
+    "recovered": {
+      "requests": null,
+      "p95_ms": null,
+      "failure_pct": null
+    }
+  },
+  "read_only_confirmed": null,
+  "diagnosis_validated": null,
+  "negative_test_passed": null,
+  "evidence_references": []
+}
