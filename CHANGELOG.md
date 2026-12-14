@@ -2,7 +2,16 @@
 
 All notable project changes should be recorded here. Entries distinguish implemented artifacts from planned or unverified integrations.
 
-## Unreleased — v0.4.0 Specialized agents and skills
+## Unreleased — v0.5.0 Enterprise MCP context
+
+- Five read-only MCP tools backed by a fixed synthetic Contoso fixture.
+- Pinned Python MCP SDK, stateless Streamable HTTP, loopback-only bearer-authenticated server and minimal audit events.
+- Service allowlist, bounded UTC windows, explicit empty results, ten unit tests and HTTP protocol smoke workflow.
+- Enterprise-context skill, illustrative connector mapping and English setup/security guide.
+
+CI results are pending. Remote hosting, native Azure connector and real enterprise backends are not deployed; all fixture values are synthetic.
+
+## v0.4.0 Specialized agents and skills (merged source; tag not asserted)
 
 - Six specialist agent configuration examples and six reusable SKILL.md procedures.
 - Project-local workflow manifest with explicit human recovery gate.
