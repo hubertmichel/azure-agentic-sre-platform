@@ -42,7 +42,7 @@ az deployment group show --name monitoring-foundation --resource-group "$RG" --q
 az resource list --resource-group "$RG" -o table
 ```
 
-The outputs identify the workspace and Application Insights resource. Verify that the deployment succeeded and that the workspace relationship is correct. The configured retention is 30 days. Empty telemetry is expected until a workload is instrumented.
+The outputs identify the workspace and Application Insights resource. Verify that the deployment succeeded and that the workspace relationship is correct. The workspace default retention is configured to 30 days, but Application Insights tables retain data for 90 days by default; verify their effective retention before ingesting telemetry. Empty telemetry is expected until a workload is instrumented.
 
 ## Cleanup
 
