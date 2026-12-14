@@ -21,6 +21,10 @@ The local evidence validator and seven unit tests check completeness and propose
 
 Run `python tools/check_handoff.py` and `python -m unittest discover -s tests -v`. Eleven new unit tests cover catalog references, synthetic handoffs, missing evidence, out-of-scope requests, write requests, the human recovery gate, independent verification and draft-only knowledge. These are offline contract checks, not evaluations of live model behavior. See [the multi-agent lab](multi-agent-lab.md) for live playground test cases.
 
+## Enterprise MCP validation (v0.5)
+
+Ten additional dependency-free catalog unit tests check the five read-only operations, scope, UTC window validation and missing data. A separate Enterprise MCP workflow installs the pinned SDK and checks the actual local HTTP endpoint: missing and incorrect credentials, initialization, tool discovery, successful read and denied scope. See [the enterprise MCP lab](enterprise-mcp-lab.md). Synthetic observations are not live evidence. CI results and Azure connector testing must be verified before release.
+
 ## Integration acceptance (pending)
 
 | Gate | Evidence |

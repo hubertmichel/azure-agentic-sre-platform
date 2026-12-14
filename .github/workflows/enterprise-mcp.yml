@@ -1,0 +1,27 @@
+name: Enterprise MCP
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  http-smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r enterprise_mcp/requirements.txt
+      - run: python -m pip check
+      - name: Run real MCP HTTP smoke test
+        shell: bash
+        run: |
+          set -euo pipefail
+          export CONTOSO_MCP_TOKEN="$(python -c 'import secrets; print(secrets.token_urlsafe(32))')"
+          echo "::add-mask::$CONTOSO_MCP_TOKEN"
+          python -m enterprise_mcp.server > /tmp/contoso-mcp.log 2>&1 &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true' EXIT
+          python enterprise_mcp/tests/http_smoke.py || { cat /tmp/contoso-mcp.log; exit 1; }
