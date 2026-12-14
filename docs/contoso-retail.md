@@ -1,6 +1,6 @@
 # Contoso Retail: the reference workload
 
-Contoso Retail is a fictional e-commerce business. All test identities, transactions and incidents must be synthetic. This document describes the planned system; no application is shipped in v0.1.
+Contoso Retail is a fictional e-commerce business. All test identities, transactions and incidents must be synthetic. This document describes the target system. v0.2 implements a minimal synthetic Orders API without real downstream dependencies; see the [lab tutorial](contoso-lab.md).
 
 ## Target topology
 
@@ -17,7 +17,7 @@ flowchart LR
   P --> M
 ```
 
-The first executable increment should implement only Orders API, a synthetic request generator and telemetry. The remaining dependencies are optional future scenarios. Use ASP.NET Core, a containerized deployment and GitHub Actions; AKS is a possible later hosting target, not a prerequisite for the initial experiment.
+The first executable increment implements Orders API, a synthetic request generator and optional telemetry export. The remaining dependencies are optional future scenarios. Use ASP.NET Core, a containerized deployment and GitHub Actions; AKS is a possible later hosting target, not a prerequisite for the initial experiment.
 
 ## Service contract
 
@@ -37,4 +37,4 @@ The YAML in [service-context.yaml](../agent/service-context.yaml) is a project-s
 
 Use immutable release identifiers, record deployment timestamps in UTC and expose a laboratory-only configuration controlling artificial delay. Baseline delay is zero; the degraded revision adds 3,000 ms. Never enable fault injection in production or against real payment systems.
 
-Acceptance criteria for v0.2: stable synthetic requests, verified telemetry and release metadata, reproducible degraded behavior, a known rollback path and documented cleanup. No customer data is needed.
+Acceptance criteria for v0.2 (validation pending): stable synthetic requests, verified telemetry and release metadata, reproducible degraded behavior, a known rollback path and documented cleanup. No customer data is needed.
