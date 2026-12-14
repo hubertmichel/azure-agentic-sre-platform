@@ -1,6 +1,6 @@
 # Azure Agentic SRE Platform
 
-> Planète IT · Reference architecture and incremental engineering lab · v0.6.0 development
+> Planète IT · Reference architecture and incremental engineering lab · v0.7.0 development
 
 Build a governed agentic Site Reliability Engineering platform with Azure SRE Agent, observability, independently enforced operational policies, and continuous reliability improvement. The fictional Contoso Retail workload provides a reproducible setting for exploring the transition from **Human Operated** to **Human Governed** operations.
 
@@ -17,7 +17,7 @@ Build a governed agentic Site Reliability Engineering platform with Azure SRE Ag
 | Enterprise MCP context | Five read-only synthetic tools, bearer-authenticated loopback server and test suite; Azure connection pending |
 | Governed remediation | Local synthetic control plane, separate roles, durable approval, atomic execution and independent probe; CI and Azure integration pending |
 | Incident automation | Disabled-plan example only; separate approval required |
-| Hybrid and multicloud integration | Target design |
+| Hybrid and multicloud integration | Four synthetic provider adapters, authenticated loopback transport for AWS/on-premises, normalized inventory and correlation; live provider integration pending |
 | Operational benchmarks | Experiment protocol only; no measured results |
 
 This is an independent community project, not an official Microsoft product. No endorsement is implied. Do not deploy it to production.
@@ -48,6 +48,8 @@ For the optional local MCP server, follow the [enterprise MCP lab](docs/enterpri
 
 For local controlled execution, see the [governed remediation lab](docs/governed-remediation-lab.md). The action gateway restores only a separate synthetic workload, requires independent role credentials and is disabled for execution by default. It does not modify Azure or the Contoso .NET workload.
 
+For the read-only hybrid inventory and cross-environment correlation lab, see [hybrid and multicloud operations](docs/hybrid-multicloud-lab.md). The current adapters use synthetic data only, and the optional external-provider simulator binds to loopback.
+
 ## Documentation
 
 | Guide | Purpose |
@@ -64,6 +66,7 @@ For local controlled execution, see the [governed remediation lab](docs/governed
 | [Multi-agent lab](docs/multi-agent-lab.md) | Role specialization, skills, human gates and NRHI evaluation |
 | [Enterprise MCP lab](docs/enterprise-mcp-lab.md) | Read-only context server, authentication and connector setup |
 | [Governed remediation lab](docs/governed-remediation-lab.md) | Bound approvals, idempotent execution, verification and audit |
+| [Hybrid and multicloud lab](docs/hybrid-multicloud-lab.md) | Provider scope, normalized inventory, HTTP transport and cross-environment correlation |
 | [Reliability learning](docs/reliability-learning.md) | NRHI and ZeroOps |
 | [Testing and benchmarks](docs/testing.md) | Validation and evidence collection |
 | [Troubleshooting](docs/troubleshooting.md) | Common failure modes |
