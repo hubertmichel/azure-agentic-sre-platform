@@ -4,6 +4,7 @@ __pycache__/
 .env
 .env.*
 synthetic-chaos-report.json
+synthetic-reference-demo.json
 synthetic-assessment.json
 synthetic-assessment.html
 assessment/private/

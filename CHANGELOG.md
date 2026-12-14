@@ -2,14 +2,23 @@
 
 All notable project changes should be recorded here. Entries distinguish implemented artifacts from planned or unverified integrations.
 
-## Unreleased — v0.9.0 Operational assessment
+## Unreleased — v1.0.0-rc.1 Reference consolidation
+
+- Unified English quickstart, minimum live Azure acceptance plan and release evidence checklist.
+- Offline reference demonstration combining catalog validation, synthetic federation, chaos, NRHI and example assessment.
+- Fourteen commit-bound release evidence gates, with missing/failed evidence distinguished and separate local/stable readiness checks.
+- Thirteen additional tests and CI-generated reference demonstration artifact.
+
+Candidate CI pending. No stable tag, live Azure validation, production certification or measured economic outcome is claimed.
+
+## v0.9.0 Operational assessment (merged source; tag not asserted)
 
 - Reviewed matched-trial benchmark engine with recovery, diagnosis, NRHI, human intervention, governance and safety indicators.
 - Integer-cent cost accounting across all outcomes, optional one-year ROI and payback scenarios, explicit sample counts and undefined denominators.
 - Twelve-control security checklist with blocked/incomplete states and no certification claim.
 - Static HTML and JSON executive reports, fictional examples, 28 additional tests and CI report artifacts.
 
-CI verification pending. No measured Azure costs, agent performance or independently verified security certification is claimed.
+All three PR workflows passed. No measured Azure costs, agent performance or independently verified security certification is claimed.
 
 ## v0.8.0 Chaos engineering and reliability learning (merged source; tag not asserted)
 

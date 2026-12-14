@@ -1,6 +1,6 @@
 # Azure Agentic SRE Platform
 
-> Planète IT · Reference architecture and incremental engineering lab · v0.9.0 development
+> Planète IT · Reference architecture and incremental engineering lab · v1.0.0-rc.1 candidate
 
 Build a governed agentic Site Reliability Engineering platform with Azure SRE Agent, observability, independently enforced operational policies, and continuous reliability improvement. The fictional Contoso Retail workload provides a reproducible setting for exploring the transition from **Human Operated** to **Human Governed** operations.
 
@@ -24,6 +24,8 @@ Build a governed agentic Site Reliability Engineering platform with Azure SRE Ag
 This is an independent community project, not an official Microsoft product. No endorsement is implied. Do not deploy it to production.
 
 ## Start here
+
+Follow the [unified quickstart](docs/quickstart.md) for a no-cloud demonstration, independent local labs and the optional approved Azure acceptance path. See [release acceptance](docs/release-acceptance.md) for the distinction between local candidate readiness and stable validation. This is candidate source, not a published stable release.
 
 Requires Python 3.11+ for the local example. No Azure account is needed for these tests.
 
@@ -59,6 +61,9 @@ Use the [assessment lab](docs/assessment-lab.md) to compare reviewed traditional
 
 | Guide | Purpose |
 |---|---|
+| [Unified quickstart](docs/quickstart.md) | Reproducible local reference demonstration |
+| [Azure acceptance plan](docs/azure-acceptance.md) | Approved live investigation and cleanup (not yet executed) |
+| [Release acceptance](docs/release-acceptance.md) | Commit-bound local and live evidence gates |
 | [Architecture](docs/architecture.md) | Components, trust boundaries, data flows and decisions |
 | [Deployment](docs/deployment.md) | Sandbox prerequisites, Bicep, cost and cleanup |
 | [Contoso Retail](docs/contoso-retail.md) | Target workload and service objectives |

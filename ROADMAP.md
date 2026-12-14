@@ -13,6 +13,7 @@ The project uses incremental release gates; dates are deliberately not committed
 | v0.7 | Hybrid and multicloud lab | Validated synthetic HTTP provider boundary, normalized inventory and explicit trust boundaries; live external target remains a separate gate |
 | v0.8 | Reliability and chaos scenarios | Repeated controlled trials, cleanup and evidence |
 | v0.9 | Benchmarks and security review | Transparent cost, performance and risk results |
-| v1.0 | Documented reference implementation | Reproducible deployment, tested scope and limitations |
+| v1.0 RC1 | Consolidated local reference and acceptance tooling | Local CI and reviewed candidate scope |
+| v1.0 stable | Validated reference implementation | All 14 commit-bound evidence gates reviewed, including live Azure and external integration, costs and cleanup |
 
 No milestone is a claim of completed functionality until its evidence is recorded. Keep deployment approvals separate from source-code changes.
