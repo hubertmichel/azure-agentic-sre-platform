@@ -1,4 +1,4 @@
-# Deploy the monitoring foundation (v0.1)
+# Deploy the monitoring foundation (v0.1 and later)
 
 This optional lab provisions one Log Analytics workspace and one workspace-based Application Insights resource. It does not create Azure SRE Agent, AKS, a workload, alert rules or role assignments.
 
@@ -62,4 +62,4 @@ Confirm the group no longer exists, and inspect any separately provisioned ident
 - [Azure Monitor pricing](https://azure.microsoft.com/en-us/pricing/details/monitor/)
 - [Azure SRE Agent documentation](https://learn.microsoft.com/en-us/azure/sre-agent/)
 
-No live Azure deployment or cost measurement has been completed for this version.
+To send optional application telemetry from the local v0.2 lab, follow [the Contoso tutorial](contoso-lab.md). No live Azure deployment or cost measurement has been completed for this version.
