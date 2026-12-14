@@ -9,6 +9,7 @@ import hmac
 import json
 import math
 from pathlib import Path
+import re
 import sqlite3
 import time
 import uuid
@@ -103,9 +104,9 @@ class ControlPlane:
         return result
 
     def _check_digest(self, row, digest):
-        if not isinstance(digest, str) or not hmac.compare_digest(
-            row["digest"].encode("ascii"), digest.encode("utf-8")
-        ):
+        if not isinstance(digest, str) or re.fullmatch(r"[0-9a-f]{64}", digest) is None:
+            raise Rejected("digest_mismatch")
+        if not hmac.compare_digest(row["digest"], digest):
             raise Rejected("digest_mismatch")
         actual = hashlib.sha256(row["payload"].encode("utf-8")).hexdigest()
         if not hmac.compare_digest(actual, row["digest"]):
