@@ -1,6 +1,7 @@
 """Normalize and correlate read-only observations from independently scoped adapters."""
 from dataclasses import dataclass, field
 from datetime import datetime, timedelta, timezone
+from http.client import HTTPException
 import json
 import math
 from pathlib import Path
@@ -112,7 +113,7 @@ class LoopbackAdapter:
                     raise ValueError()
                 raw = json.loads(data)
             return normalize(raw, self.provider, scope, resource_id)
-        except (OSError, ValueError, RecursionError):
+        except (OSError, ValueError, RecursionError, HTTPException):
             raise Unavailable("upstream_unavailable_or_invalid") from None
 
 
