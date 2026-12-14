@@ -31,7 +31,7 @@ The standard-library remediation suite adds 19 tests for scope, parameters, dige
 
 ## Hybrid federation checks (v0.7)
 
-Nineteen additional standard-library tests cover the four provider scopes, normalized record validation, stale/future evidence, candidate-only correlation, distinct upstream credentials, cross-provider denial, read-only HTTP methods and real loopback transport. Unavailable HTTP providers produce incomplete results without fallback to fixture data. Run `python -m unittest discover -s tests -v`. See [the hybrid lab](hybrid-multicloud-lab.md). These checks validate synthetic environments only; live provider identities, real telemetry and native agent integration remain pending.
+Twenty-one additional standard-library tests cover the four provider scopes, normalized record validation, stale/future evidence, candidate-only correlation, distinct upstream credentials, cross-provider denial, read-only HTTP methods and real loopback transport. Unavailable HTTP providers, including malformed status lines and truncated chunked replies, produce incomplete results without fallback to fixture data; unaffected providers remain available. Run `python -m unittest discover -s tests -v`. See [the hybrid lab](hybrid-multicloud-lab.md). These checks validate synthetic environments only; live provider identities, real telemetry and native agent integration remain pending.
 
 ## Integration acceptance (pending)
 
