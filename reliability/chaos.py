@@ -10,7 +10,7 @@ from types import MappingProxyType
 import uuid
 
 from hybrid.federation import (
-    Federation, SCOPES, IDS, Unavailable, enforce, fixture_record, normalize,
+    Federation, FixtureAdapter, SCOPES, IDS, Unavailable, enforce, fixture_record, normalize, parse_utc,
 )
 
 REFERENCE = datetime(2026, 1, 1, 10, 15, tzinfo=timezone.utc)
@@ -79,8 +79,7 @@ class SyntheticLab:
 
 
 @dataclass(frozen=True)
-class LabAdapter:
-    provider: str
+class LabAdapter(FixtureAdapter):
     lab: SyntheticLab
 
     def read(self, scope, resource_id):
@@ -100,6 +99,7 @@ def healthy(report):
     if len(rows) != len(PROVIDERS):
         return False
     seen = set()
+    reference = parse_utc(report["as_of"])
     for entry in rows:
         row = entry.get("data")
         if entry["status"] != "available" or row is None:
@@ -107,7 +107,8 @@ def healthy(report):
         provider = row["provider"]
         if (provider not in PROVIDERS or provider in seen
                 or row["scope"] != SCOPES[provider] or row["resource_id"] != IDS[provider]
-                or row["status"] != "healthy" or not row["p95_ms"] < THRESHOLD_MS):
+                or row["status"] != "healthy" or not row["p95_ms"] < THRESHOLD_MS
+                or not timedelta(0) <= reference - parse_utc(row["observed_at"]) <= timedelta(minutes=10)):
             return False
         seen.add(provider)
     return seen == set(PROVIDERS)
