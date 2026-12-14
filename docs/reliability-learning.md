@@ -6,6 +6,10 @@ An operational agent should reduce the need for repeated work, not merely perfor
 
 When the same manual intervention recurs, create an engineering improvement candidate. Classify the intervention: missing signal, missing knowledge, missing deterministic automation, architectural defect, or legitimate exceptional decision. Assign an owner, a proposed preventive change and an evidence-based acceptance criterion.
 
+## Executable reference (v0.8)
+
+The [chaos and reliability lab](chaos-reliability-lab.md) demonstrates incident-as-regression-test using seven synthetic scenarios and two logical recovery observations. The NRHI reporter groups explicitly reviewed records by intervention signature and distinct incident, separates synthetic from human-observed data, and emits draft prevention candidates only. It does not authenticate review labels, publish knowledge or automatically create work items.
+
 ## Two feedback loops
 
 ```mermaid

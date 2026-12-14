@@ -1,0 +1,24 @@
+[
+  {
+    "intervention_id": "example-intervention-1",
+    "incident_id": "example-incident-1",
+    "service_id": "orders-api",
+    "action_key": "inspect-payment-dependency",
+    "category": "missing_automation",
+    "owner": "commerce-platform",
+    "classification": "synthetic-example",
+    "review_status": "human-reviewed",
+    "evidence_ref": "example-review-1"
+  },
+  {
+    "intervention_id": "example-intervention-2",
+    "incident_id": "example-incident-2",
+    "service_id": "orders-api",
+    "action_key": "inspect-payment-dependency",
+    "category": "missing_automation",
+    "owner": "commerce-platform",
+    "classification": "synthetic-example",
+    "review_status": "human-reviewed",
+    "evidence_ref": "example-review-2"
+  }
+]

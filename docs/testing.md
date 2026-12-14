@@ -33,6 +33,10 @@ The standard-library remediation suite adds 19 tests for scope, parameters, dige
 
 Twenty-one additional standard-library tests cover the four provider scopes, normalized record validation, stale/future evidence, candidate-only correlation, distinct upstream credentials, cross-provider denial, read-only HTTP methods and real loopback transport. Unavailable HTTP providers, including malformed status lines and truncated chunked replies, produce incomplete results without fallback to fixture data; unaffected providers remain available. Run `python -m unittest discover -s tests -v`. See [the hybrid lab](hybrid-multicloud-lab.md). These checks validate synthetic environments only; live provider identities, real telemetry and native agent integration remain pending.
 
+## Chaos and reliability checks (v0.8)
+
+Twenty-seven additional standard-library tests cover bounded opt-in scenarios, baseline and failure detection, independent recovery gates, persistent and flapping failures, cleanup on exceptions, trial isolation, and reviewed NRHI record grouping. CI runs three repetitions of the seven scenarios and uploads synthetic JSON evidence. A correct refusal to declare recovery is an expected passing experiment in two scenarios. These are deterministic federation regression checks, not live agent evaluations or operational benchmarks. See [the reliability lab](chaos-reliability-lab.md).
+
 ## Integration acceptance (pending)
 
 | Gate | Evidence |
