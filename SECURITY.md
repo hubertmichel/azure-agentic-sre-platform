@@ -14,4 +14,6 @@ Include affected version, impact, minimal reproduction in a sandbox and suggeste
 
 Use synthetic data and a dedicated lab. Avoid broad identities and generic administrative tools. Keep credentials outside Git. Verify approval and policy independently of the model, use bounded operations and retain redacted audit evidence. Treat telemetry and external tool responses as untrusted data. The v0.3 provisioning script requires an explicit paid-lab opt-in and interactive confirmation. Review inherited access, OBO and default incident plans independently; do not enable incident routing or grant Monitoring Contributor for the read-only trial.
 
+The v0.5 MCP server uses a single ephemeral lab bearer secret, loopback-only binding and a fixed synthetic service allowlist. It is not a production identity or authorization boundary. Never expose the development listener publicly, commit its token or attach real data. Remote deployment requires approved HTTPS, network controls, credential rotation and caller-specific authorization. See [enterprise MCP lab](docs/enterprise-mcp-lab.md).
+
 Stop testing and revoke affected access if a suspected exposure occurs. Follow your organization's incident process.
