@@ -43,7 +43,7 @@ Twenty-eight additional tests validate paired trials, failure visibility, denomi
 
 ## Release candidate checks
 
-Thirteen additional tests cover the offline reference demonstration and release evidence manifest: missing or failed gates, exact commit binding, local versus live classification and required review references. CI generates a synthetic reference demonstration artifact. See [release acceptance](release-acceptance.md) for the independent review required; no release is automatically published.
+Fifteen additional tests cover the offline reference demonstration and release evidence manifest: missing or failed gates, exact commit binding, local versus live classification, required review references and duplicate JSON object keys at the CLI boundary. CI generates a synthetic reference demonstration artifact. See [release acceptance](release-acceptance.md) for the independent review required; no release is automatically published.
 
 ## Integration acceptance (pending)
 

@@ -1,3 +1,8 @@
+import json
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
 import unittest
 
 from tools.release_readiness import evaluate, GATES, LOCAL
@@ -66,6 +71,37 @@ class ReleaseReadinessTests(unittest.TestCase):
     def test_invalid_commit(self):
         with self.assertRaises(ValueError):
             evaluate({"commit": "main", "records": []})
+
+    def run_cli(self, raw):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "manifest.json"
+            path.write_text(raw, encoding="utf-8")
+            return subprocess.run(
+                [sys.executable, "-m", "tools.release_readiness", str(path),
+                 "--require", "stable"],
+                cwd=Path(__file__).resolve().parents[1],
+                capture_output=True, text=True, timeout=10, check=False,
+            )
+
+    def test_cli_rejects_conflicting_nested_status_keys(self):
+        raw = json.dumps(manifest([record(g) for g in GATES]))
+        self.assertEqual(self.run_cli(raw).returncode, 0)
+        for replacement in ('"status": "fail", "status": "pass"',
+                            '"status": "pass", "status": "fail"',
+                            '"status": "pass", "status": "pass"'):
+            with self.subTest(replacement=replacement):
+                result = self.run_cli(raw.replace('"status": "pass"', replacement, 1))
+                self.assertEqual(result.returncode, 2)
+                self.assertIn("duplicate_json_key", result.stderr)
+                self.assertEqual(result.stdout, "")
+
+    def test_cli_rejects_duplicate_top_level_keys(self):
+        raw = json.dumps(manifest([record(g) for g in GATES]))
+        ambiguous = raw.replace('"records": [', '"records": [], "records": [', 1)
+        result = self.run_cli(ambiguous)
+        self.assertEqual(result.returncode, 2)
+        self.assertIn("duplicate_json_key", result.stderr)
+        self.assertEqual(result.stdout, "")
 
     def test_invalid_gate(self):
         with self.assertRaises(ValueError):

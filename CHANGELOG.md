@@ -7,7 +7,7 @@ All notable project changes should be recorded here. Entries distinguish impleme
 - Unified English quickstart, minimum live Azure acceptance plan and release evidence checklist.
 - Offline reference demonstration combining catalog validation, synthetic federation, chaos, NRHI and example assessment.
 - Fourteen commit-bound release evidence gates, with missing/failed evidence distinguished and separate local/stable readiness checks.
-- Thirteen additional tests and CI-generated reference demonstration artifact.
+- Fifteen additional tests, including duplicate JSON key rejection at the release CLI boundary, and CI-generated reference demonstration artifact.
 
 Candidate CI pending. No stable tag, live Azure validation, production certification or measured economic outcome is claimed.
 
